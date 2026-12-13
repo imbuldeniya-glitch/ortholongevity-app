@@ -2589,22 +2589,6 @@ function sendToKit(email, kneeAge, score, age, sex, unlocked, earlyAccess){
   }).catch(()=>{});
 }
 
-function startQuizFromGate(){
-  if(!kaHasConsent()) return;
-  phase='quiz'; qIdx=0; answers={}; window.__kaSeenQ={};
-  answers._email = userEmail;
-  document.getElementById('app').innerHTML=`
-    <div style="padding-top:16px">
-      <div class="prog-wrap" id="pw">
-        <div class="prog-top"><span class="prog-txt" id="pt">Question 1</span><span class="prog-pct" id="pp">0%</span></div>
-        <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
-      </div>
-      <div id="mr"></div>
-      <div id="qc"></div>
-    </div>`;
-  renderQ();
-}
-
 // ── Read email from URL if coming from Kit incentive link ────────────────
 (function(){
   const params = new URLSearchParams(window.location.search);
