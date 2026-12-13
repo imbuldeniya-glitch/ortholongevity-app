@@ -114,7 +114,7 @@ export default async function handler(req) {
             age: age ? parseInt(age) : null,
             sex: sex || null,
             knee_age: kneeAge ? parseInt(kneeAge) : null,
-            score: score ? parseInt(score) : null,
+            score: (score === 0 || score) ? parseInt(score, 10) : null,
             is_teen: !!isTeen,
             utm_source: attr.utm_source || null,
             utm_medium: attr.utm_medium || null,
