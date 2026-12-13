@@ -60,6 +60,8 @@ body{background:var(--forest);color:var(--cream);font-family:var(--fb);font-size
 .hook-stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:6px 16px;font-size:12px;color:rgba(247,243,237,.6)}
 .hook-stat span{color:var(--teal-l);font-weight:600}
 .start-btn{display:inline-block;background:var(--teal);color:var(--w);border:none;border-radius:100px;padding:18px 44px;font-family:var(--fb);font-size:17px;font-weight:600;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;letter-spacing:.01em}
+.start-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.start-btn:disabled:hover{background:var(--teal)}
 .start-btn:hover{background:#159060;transform:translateY(-2px);box-shadow:0 12px 32px rgba(29,158,117,.35)}
 .hook-time{font-size:12px;color:var(--muted);margin-top:14px}
 .hook-surgeon{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 18px;margin-top:32px;text-align:left}
@@ -896,7 +898,19 @@ function showHook(){
           The Knee Age tool is most effective and useful if you aren't currently suffering from a knee injury.
         </p>
 
-        <button class="start-btn" onclick="startQuiz()" style="font-size:17px;padding:18px 48px;margin-bottom:10px">
+        <!-- CONSENT: nothing is stored unless the first box is ticked -->
+        <div style="max-width:400px;margin:0 auto 22px;text-align:left">
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(247,243,237,.75);line-height:1.6;margin-bottom:12px;cursor:pointer">
+            <input type="checkbox" id="consentStore" onchange="kaConsentChanged()" style="flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--teal)"/>
+            <span>I agree that Ice Ortho Limited may store my answers and my result, keep them so I can compare future results, email me my result and one reminder to retake the test in twelve weeks, and use results with names removed to improve the test. I can withdraw at any time. <a href="/privacy" target="_blank" rel="noopener" style="color:var(--teal-l)">Privacy notice</a></span>
+          </label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(247,243,237,.75);line-height:1.6;cursor:pointer">
+            <input type="checkbox" id="consentEvidence" onchange="kaConsentChanged()" style="flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--teal)"/>
+            <span>Optional. I also agree that my results, with names removed, may be used as evidence about knee health.</span>
+          </label>
+        </div>
+
+        <button class="start-btn" disabled onclick="startQuiz()" style="font-size:17px;padding:18px 48px;margin-bottom:10px">
           Start My Knee Age Test &rarr;
         </button>
         <div style="font-size:12px;color:var(--muted)">60 seconds &nbsp;&middot;&nbsp; Free &nbsp;&middot;&nbsp; No account needed</div>
@@ -967,10 +981,22 @@ function showHook(){
 
     </div>
   `;
+  window.__kaConsent={ store:false, evidence:false };
   loadCounter();
 }
 
+// Consent: the start button only works once the first box is ticked.
+// The second box is optional and is recorded with the completion either way.
+var KA_CONSENT_VERSION='2026-12-13';
+function kaConsentChanged(){
+  var a=document.getElementById('consentStore'), b=document.getElementById('consentEvidence');
+  window.__kaConsent={ store:!!(a&&a.checked), evidence:!!(b&&b.checked) };
+  var btn=document.querySelector('.start-btn'); if(btn) btn.disabled=!window.__kaConsent.store;
+}
+function kaHasConsent(){ return !!(window.__kaConsent&&window.__kaConsent.store); }
+
 function startQuiz(){
+  if(!kaHasConsent()) return;
   phase='quiz'; qIdx=0; answers={}; window.__kaSeenQ={};
   document.getElementById('app').innerHTML=`
     <div style="padding-top:16px">
@@ -2507,6 +2533,8 @@ async function incrementCounter(resultData){
     var rd = resultData||{};
     if(window.KA_getAttribution){ rd.attribution = window.KA_getAttribution(); }   // tie completion to source
     if(window.kaTrack){ kaTrack('quiz_complete',{}); }
+    if(!kaHasConsent()) return;   // nothing is stored without consent
+    rd.consent={ store:true, evidence:!!window.__kaConsent.evidence, version:KA_CONSENT_VERSION };
     fetch('/api/complete',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -2561,6 +2589,7 @@ function sendToKit(email, kneeAge, score, age, sex, unlocked, earlyAccess){
 }
 
 function startQuizFromGate(){
+  if(!kaHasConsent()) return;
   phase='quiz'; qIdx=0; answers={}; window.__kaSeenQ={};
   answers._email = userEmail;
   document.getElementById('app').innerHTML=`
@@ -2594,6 +2623,7 @@ setTimeout(()=>{
   const btn = document.querySelector('.start-btn');
   if(btn){
     btn.onclick = function(){
+      if(!kaHasConsent()) return;
       userEmail = window._prefilledEmail || '';
       if(userEmail && isEmailCompleted(userEmail)){
         showEmailBlockedMessage();
