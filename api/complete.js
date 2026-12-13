@@ -72,7 +72,8 @@ export default async function handler(req) {
       q_sitting: String(answers.sitting || ''),
       q_strength: String(answers.strength || ''),
       q_sit_stand: String(answers.sit_stand || ''),
-      q_pain: String(answers.pain || ''),
+      // Pain is a number from 0 to 10. 0 is a real answer, so it must not be treated as empty.
+      q_pain: (answers.pain === 0 || answers.pain) ? String(answers.pain) : '',
       q_injury: String(answers.injury || ''),
       q_family: String(answers.family || ''),
       q_hypermobility: String(answers.hypermobility || ''),
@@ -113,7 +114,7 @@ export default async function handler(req) {
             age: age ? parseInt(age) : null,
             sex: sex || null,
             knee_age: kneeAge ? parseInt(kneeAge) : null,
-            score: score ? parseInt(score) : null,
+            score: (score === 0 || score) ? parseInt(score, 10) : null,
             is_teen: !!isTeen,
             utm_source: attr.utm_source || null,
             utm_medium: attr.utm_medium || null,
