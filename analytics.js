@@ -16,6 +16,10 @@
    ============================================================================ */
 window.KA_ANALYTICS_CONFIG = {
   GA4_MEASUREMENT_ID: 'G-M4G3F0VQGN',   // kneeage.com web stream (property: ice ortho - GA4)
+  // Vercel Web Analytics page views are always on (snippet in each page's <head>).
+  // Custom events only show in Vercel on the paid Pro plan, so they are NOT sent
+  // to Vercel while this is false. Set to true on the day the team moves to Pro.
+  VERCEL_CUSTOM_EVENTS: false,
   PLAUSIBLE_DOMAIN:   '',   // e.g. 'kneeage.com'   ← paste to activate Plausible (cookieless)
   META_PIXEL_ID:      '',   // OPTIONAL / LATER — leave blank. Needs consent banner before enabling.
   TIKTOK_PIXEL_ID:    ''    // OPTIONAL / LATER — leave blank. Needs consent banner before enabling.
@@ -132,6 +136,14 @@ window.KA_ANALYTICS_CONFIG = {
 
     if (ga4Ready && window.gtag) { try { gtag('event', eventName, payload); } catch (e) {} }
     if (plausibleReady && window.plausible) { try { window.plausible(eventName, { props: payload }); } catch (e) {} }
+    if (C.VERCEL_CUSTOM_EVENTS && window.va) {
+      // Vercel allows 2 properties per event on Pro; it records UTM itself.
+      try {
+        var vd = {}, n = 0;
+        for (var vk in props) { if (props.hasOwnProperty(vk) && n < 2) { vd[vk] = props[vk]; n++; } }
+        window.va('event', { name: eventName, data: vd });
+      } catch (e) {}
+    }
     // if (metaReady)  try { fbq('trackCustom', eventName, payload); } catch(e){}
     // if (tiktokReady) try { ttq.track(eventName, payload); } catch(e){}
 
