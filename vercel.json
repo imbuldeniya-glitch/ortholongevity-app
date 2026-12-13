@@ -6,7 +6,15 @@
     { "source": "/knee-age", "destination": "/kneeagequiz.html", "permanent": true },
     { "source": "/knee-age-test", "destination": "/kneeagequiz.html", "permanent": true },
     { "source": "/knee-age-quiz", "destination": "/kneeagequiz.html", "permanent": true },
-    { "source": "/assessment", "destination": "/kneeagequiz.html", "permanent": true }
+    { "source": "/assessment", "destination": "/kneeagequiz.html", "permanent": true },
+    { "source": "/yt", "destination": "/?utm_source=youtube&utm_medium=social", "permanent": false },
+    { "source": "/ig", "destination": "/?utm_source=instagram&utm_medium=social", "permanent": false },
+    { "source": "/tt", "destination": "/?utm_source=tiktok&utm_medium=social", "permanent": false },
+    { "source": "/li", "destination": "/?utm_source=linkedin&utm_medium=social", "permanent": false },
+    { "source": "/fb", "destination": "/?utm_source=facebook&utm_medium=social", "permanent": false },
+    { "source": "/sub", "destination": "/?utm_source=substack&utm_medium=newsletter", "permanent": false },
+    { "source": "/pod", "destination": "/?utm_source=podcast&utm_medium=audio", "permanent": false },
+    { "source": "/book", "destination": "/?utm_source=book&utm_medium=print", "permanent": false }
   ],
   "rewrites": [
     { "source": "/confirmed", "destination": "/confirmed.html" },
