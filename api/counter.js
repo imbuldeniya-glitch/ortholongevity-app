@@ -19,7 +19,7 @@ export default async function handler(req) {
       return new Response(JSON.stringify({ count: 30 }), { status: 200, headers: corsHeaders });
     }
 
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/completions?select=count`, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/completions?select=count&is_test=eq.false`, {
       headers: {
         'apikey': SUPABASE_SERVICE_KEY,
         'Authorization': `Bearer ${SUPABASE_SERVICE_KEY}`,
