@@ -2090,7 +2090,7 @@ function joinEarlyAccess(){
   if(document.getElementById('eaEmail')) { document.getElementById('eaEmail').focus(); return; }
   slot.innerHTML=
     '<input type="email" id="eaEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" onkeydown="if(event.key===\'Enter\')submitEarlyAccess()" style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:13px 15px;font-size:15px;color:var(--cream);font-family:var(--fb);outline:none;margin-bottom:8px"/>'
-    +'<div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5">We will email your result and one reminder in twelve weeks, and add you to Dr Arj\'s OrthoLongevity newsletter. Unsubscribe any time.</div>'
+    +'<div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5">We will add you to Dr Arj\'s OrthoLongevity newsletter. Unsubscribe any time.</div>'
     +'<button id="eaBtn" onclick="submitEarlyAccess()" style="width:100%;background:var(--teal);color:var(--w);border:none;border-radius:100px;padding:13px;font-family:var(--fb);font-size:15px;font-weight:500;cursor:pointer">Add me to the list &rarr;</button>';
   setTimeout(function(){ var i=document.getElementById('eaEmail'); if(i) i.focus(); },100);
 }
