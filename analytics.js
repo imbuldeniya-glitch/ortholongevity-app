@@ -154,15 +154,32 @@ window.KA_ANALYTICS_CONFIG = {
   /* ── 4. landing_view fires on every page load ── */
   track('landing_view', { page: location.pathname });
 
-  /* ── 5. consult_cta_click auto-wired for any book-a-consultation link ── */
+  /* ── 5. Outbound clicks towards the clinic and booking pages ──
+     outbound_click fires for every link to ortholongevity.co.uk, Lanserhof
+     (lhtac.com), Cromwell Hospital, or any booking page. It records only where
+     the link goes and which page it was on. consult_cta_click is kept, unchanged
+     in meaning, for continuity with earlier Google Analytics data.           */
+  function destOf(href) {
+    var host = '', path = '';
+    try { var u = new URL(href, location.href); host = u.hostname.toLowerCase(); path = u.pathname.toLowerCase(); } catch (e) { return null; }
+    if (host === location.hostname) return null;
+    var booking = /book|appointment|consultation/.test(path);
+    if (/(^|\.)ortholongevity\.co\.uk$/.test(host)) return { dest: 'ortholongevity', booking: booking };
+    if (/(^|\.)lhtac\.com$/.test(host) || /lanserhof/.test(host)) return { dest: 'lanserhof', booking: booking };
+    if (/(^|\.)cromwellhospital\.com$/.test(host)) return { dest: 'cromwell', booking: booking };
+    if (booking) return { dest: 'other-booking', booking: true };
+    return null;
+  }
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
     var label = (a.textContent || '').trim();
+    var d = destOf(href);
+    if (d) track('outbound_click', { dest: d.dest, booking: d.booking, page: location.pathname });
     if (/ortholongevity\.co\.uk\/book-an-appointment/i.test(href) ||
         /book\s*a\s*consultation/i.test(label)) {
-      track('consult_cta_click', { href: href, label: label.slice(0, 60) });
+      track('consult_cta_click', { href: href.split('?')[0], label: label.slice(0, 60) });
     }
   }, true);
 })();
