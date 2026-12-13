@@ -3,6 +3,23 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<script>
+/* Twelve-week retest link: kneeagequiz.html?p=<person code>. The code is read
+   here and removed from the address straight away, before analytics loads, so
+   it is never sent to any analytics service. */
+(function(){
+  try{
+    var u=new URL(window.location.href), p=u.searchParams.get('p');
+    if(p!==null){
+      if(/^kp-[0-9a-f]{20}$/.test(p)){ try{ sessionStorage.setItem('ka_retest',p); }catch(e){} window.__kaRetestCode=p; }
+      u.searchParams.delete('p');
+      history.replaceState(null,'',u.pathname+u.search+u.hash);
+    } else {
+      try{ var k=sessionStorage.getItem('ka_retest'); if(k&&/^kp-[0-9a-f]{20}$/.test(k)) window.__kaRetestCode=k; }catch(e){}
+    }
+  }catch(e){}
+})();
+</script>
 <script src="/analytics.js"></script>
 <!-- Vercel Web Analytics (cookieless page views) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -997,7 +1014,7 @@ function kaHasConsent(){ return !!(window.__kaConsent&&window.__kaConsent.store)
 
 function startQuiz(){
   if(!kaHasConsent()) return;
-  phase='quiz'; qIdx=0; answers={}; window.__kaSeenQ={};
+  phase='quiz'; qIdx=0; answers={}; window.__kaSeenQ={}; window.__kaSinceDone=false; window.__kaSinceLast=[];
   document.getElementById('app').innerHTML=`
     <div style="padding-top:16px">
       <div class="prog-wrap" id="pw">
@@ -1022,7 +1039,7 @@ function updateProg(){
 
 function renderQ(){
   const vq=visibleQs(answers);
-  if(qIdx>=vq.length){showResult();return;}
+  if(qIdx>=vq.length){ if(window.__kaRetestCode&&!window.__kaSinceDone){showSinceLast();return;} showResult();return;}
   updateProg();
   const q=vq[qIdx];
   // Funnel: each question counted once per attempt (question id and position only, never the answer)
@@ -1074,6 +1091,36 @@ function renderQ(){
   if(isSl){answers[q.id]=answers[q.id]||q.def;document.getElementById('nb').classList.add('on');}
 }
 
+// ── Retest only: one extra question, asked after the last scored question ────
+// Shown only to someone who arrived through their personal twelve-week link.
+// It is not scored and is not part of QS.
+var SINCE_LAST_OPTS=[['strength','Strength training'],['weight_loss','Weight loss'],['physio','Physiotherapy'],['injection','An injection'],['surgery','Surgery'],['nothing','Nothing'],['other','Other']];
+function showSinceLast(){
+  window.__kaSinceLast=window.__kaSinceLast||[];
+  var pt=document.getElementById('pt'), pf=document.getElementById('pf'), pp=document.getElementById('pp');
+  if(pf) pf.style.width='100%'; if(pp) pp.textContent='100%'; if(pt) pt.textContent='';
+  var mr=document.getElementById('mr'); if(mr) mr.innerHTML='';
+  var h='<div class="q-txt">Since your last check, what have you done for your knees?</div><div class="q-sub">Tick all that apply.</div><div class="opts">';
+  SINCE_LAST_OPTS.forEach(function(o){
+    h+='<button class="opt'+(window.__kaSinceLast.indexOf(o[0])>=0?' sel':'')+'" data-v="'+o[0]+'" onclick="selSinceLast(this)"><div><div class="opt-lbl">'+o[1]+'</div></div></button>';
+  });
+  h+='</div><div class="nxt-wrap"><button class="back-btn" onclick="prevQ()">← Back</button><button class="nxt-btn'+(window.__kaSinceLast.length?' on':'')+'" id="nb" onclick="doneSinceLast()">Continue →</button></div>';
+  var c=document.getElementById('qc'); c.innerHTML='';
+  var card=document.createElement('div'); card.className='card'; card.innerHTML=h; c.appendChild(card);
+}
+function selSinceLast(btn){
+  var v=btn.getAttribute('data-v'), L=window.__kaSinceLast||[], i=L.indexOf(v);
+  if(i>=0) L.splice(i,1);
+  else if(v==='nothing') L=['nothing'];
+  else { L=L.filter(function(x){return x!=='nothing';}); L.push(v); }
+  window.__kaSinceLast=L;
+  document.querySelectorAll('#qc .opt').forEach(function(b){ b.classList.toggle('sel',L.indexOf(b.getAttribute('data-v'))>=0); });
+  document.getElementById('nb').classList.toggle('on',L.length>0);
+}
+function doneSinceLast(){
+  if(!(window.__kaSinceLast&&window.__kaSinceLast.length)) return;
+  window.__kaSinceDone=true; showResult();
+}
 function selOpt(btn,qid,val,sc){
   document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
   btn.classList.add('sel');
@@ -1098,6 +1145,7 @@ function nextQ(){
   qIdx++;renderQ();
 }
 function prevQ(){
+  window.__kaSinceDone=false;
   if(qIdx>0){qIdx--;renderQ();}
 }
 
@@ -1987,9 +2035,43 @@ function showResult(){
     // email capture is not something to do casually under UK GDPR, and this
     // path already collected no email before today.
     revealReport();
+  } else if (window.__kaRetestReply) {
+    // Personal link. If the server knows the code, the email step is skipped and
+    // the comparison is shown. If not, this is an ordinary completion.
+    window.__kaRetestReply.then(function(rt){
+      if(rt&&rt.known){ window.__kaPendingReport.retest=rt; revealReport(); }
+      else showResultEmailGate();
+    });
   } else {
     showResultEmailGate();
   }
+}
+
+// ── Retest comparison ────────────────────────────────────────────────────────
+// The previous figure comes from the server, which re-marks the earlier answers
+// with today's scoring. The Knee Age stored at the time is never shown.
+function kaLongDate(d){
+  var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear();
+}
+function buildRetestBlock(P){
+  var rt=P.retest, now=new Date();
+  var next=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()+84));
+  var line='font-size:15px;color:rgba(247,243,237,.85);line-height:1.6;margin-bottom:6px';
+  var h='<div style="font-family:var(--fd);font-size:clamp(20px,5vw,24px);font-weight:700;color:var(--cream);line-height:1.3;margin-bottom:10px">Your Knee Age today is '+P.kneeAge+'.</div>';
+  var pv=rt.previous;
+  if(pv&&typeof pv.knee_age==='number'&&/^\d{4}-\d{2}-\d{2}$/.test(pv.date||'')){
+    var ch=P.kneeAge-pv.knee_age, n=Math.abs(ch);
+    var outcome=ch===0?'That is the same as last time.':'That is '+n+' year'+(n===1?'':'s')+(ch<0?' younger.':' older.');
+    h+='<div style="'+line+'">Last time, on '+kaLongDate(new Date(pv.date+'T00:00:00Z'))+', it was '+pv.knee_age+'. '+outcome+'</div>';
+    if(pv.before_change) h+='<div style="font-size:13px;color:var(--muted);line-height:1.55;margin:8px 0">We changed how the score is worked out in July 2026. Your earlier result has been worked out again the same way, so the two can be compared fairly.</div>';
+  }
+  h+='<div style="'+line+';margin-bottom:0">Your next check is due on '+kaLongDate(next)+'.</div>';
+  var el=document.createElement('div');
+  el.id='retestBlock';
+  el.style.cssText='background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:20px 20px 18px;margin:16px 0 18px;text-align:left';
+  el.innerHTML=h;
+  return el;
 }
 
 // ── Reveal ───────────────────────────────────────────────────────────────────
@@ -1999,6 +2081,7 @@ function revealReport(){
   var P = window.__kaPendingReport; if(!P) return;
   var app = document.getElementById('app');
   app.innerHTML = '';
+  if(P.retest&&!P.isTeen){ try{ app.appendChild(buildRetestBlock(P)); }catch(e){} }
   app.appendChild(P.card);
 
   var scSlot = document.getElementById('scorecardSlot');
@@ -2538,11 +2621,19 @@ async function incrementCounter(resultData){
     rd.consent={ store:true, evidence:!!window.__kaConsent.evidence, version:KA_CONSENT_VERSION };
     // Kept for the email step, so this check can be saved against the person.
     window.__kaCheck={ age:rd.age, sex:rd.sex, kneeAge:rd.kneeAge, answers:rd.answers };
-    fetch('/api/complete',{
+    if(window.__kaRetestCode&&!rd.isTeen) rd.retest={ person_code:window.__kaRetestCode, since_last:window.__kaSinceLast||[] };
+    var sent=fetch('/api/complete',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify(rd)
-    }).catch(()=>{});
+    });
+    // A retake through a personal link waits for the answer: it says whether the
+    // link is known and carries the previous result re-marked with today's scoring.
+    window.__kaRetestReply = rd.retest
+      ? Promise.race([ sent.then(function(r){return r.json();}).then(function(j){return (j&&j.retest)||null;}).catch(function(){return null;}),
+                       new Promise(function(res){ setTimeout(function(){res(null);},9000); }) ])
+      : null;
+    sent.catch(()=>{});
   } catch(e){}
 }
 
