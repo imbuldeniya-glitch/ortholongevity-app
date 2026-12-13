@@ -1,4 +1,5 @@
 import { scoringVersion } from './_scoring.js';
+import { saveRetest } from './_retest.js';
 export const config = { runtime: 'edge' };
 export default async function handler(req) {
   const corsHeaders = {
@@ -9,7 +10,7 @@ export default async function handler(req) {
   };
   if (req.method === 'OPTIONS') return new Response(null, { status: 200, headers: corsHeaders });
   const ok = (msg, data = {}) => new Response(JSON.stringify({ success: true, msg, ...data }), { status: 200, headers: corsHeaders });
-  const err = (msg) => new Response(JSON.stringify({ success: false, msg }), { status: 200, headers: corsHeaders });
+  const err = (msg, data = {}) => new Response(JSON.stringify({ success: false, msg, ...data }), { status: 200, headers: corsHeaders });
 
   // ── Blank-row guard (added 27 Aug 2026) ───────────────────────────────────
   // There was no method check, so a bare GET from a crawler wrote an empty row.
@@ -60,6 +61,16 @@ export default async function handler(req) {
     const getStrength = function() { if (pillarScores.strength !== undefined) return pillarScores.strength; if (domains.strength !== undefined) return domains.strength; return ''; };
     const getInjury = function() { if (pillarScores.history !== undefined) return pillarScores.history; if (domains.injury !== undefined) return domains.injury; return ''; };
     const getGenetic = function() { if (pillarScores.genetic !== undefined) return pillarScores.genetic; if (domains.genetic !== undefined) return domains.genetic; return ''; };
+    // A retake through a personal link: save it under the person's code first, so
+    // the sheet row and the Supabase row below both carry the code and check number.
+    let retest = null;
+    const rt = (body.retest && typeof body.retest === 'object') ? body.retest : null;
+    if (rt && !isTeen) {
+      try {
+        retest = await saveRetest(process.env, String(result_id), rt.person_code,
+          { age: age, sex: sex, kneeAge: kneeAge, answers: answers }, rt.since_last);
+      } catch (e) { console.error('Retest save failed:', e.message); }
+    }
     const row = {
       timestamp: new Date().toISOString(),
       result_id: String(result_id),
@@ -101,13 +112,22 @@ export default async function handler(req) {
       // Which scoring produced this result: a fingerprint of the calibration numbers.
       scoring_version: scoringVersion(),
     };
+    if (retest) {
+      row.person_code = retest.person_code;
+      row.check_number = String(retest.check_number);
+      row.since_last_check = retest.since_last;
+      if (retest.is_test) row.is_test = 'yes';
+    }
+    // Sent back to the browser only for a known personal link: check number and
+    // the previous result re-marked with today's scoring. Never an email.
+    const retestOut = retest ? { known: true, check_number: retest.check_number, previous: retest.previous } : (rt ? { known: false } : undefined);
     const sheetRes = await fetch(SHEETDB_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ data: row }),
     });
     const sheetText = await sheetRes.text();
-    if (!sheetRes.ok) return err('SheetDB error: ' + sheetRes.status);
+    if (!sheetRes.ok) return err('SheetDB error: ' + sheetRes.status, retestOut ? { retest: retestOut } : {});
     const SUPABASE_URL = process.env.SUPABASE_URL;
     const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY;
     if (SUPABASE_URL && SUPABASE_SERVICE_KEY) {
@@ -133,13 +153,16 @@ export default async function handler(req) {
             referrer: attr.referrer || null,
             result_id: String(result_id),
             scoring_version: scoringVersion(),
+            person_code: retest ? retest.person_code : null,
+            check_number: retest ? retest.check_number : null,
+            is_test: retest ? !!retest.is_test : false,
           }),
         });
       } catch (e) {
         console.error('Supabase write failed:', e.message);
       }
     }
-    return ok('saved', { sheetdb: sheetText });
+    return ok('saved', retestOut ? { sheetdb: sheetText, retest: retestOut } : { sheetdb: sheetText });
   } catch (e) {
     console.error('Complete function error:', e.message);
     return err(e.message);
