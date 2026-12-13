@@ -1,3 +1,4 @@
+import { scoringVersion } from './_scoring.js';
 export const config = { runtime: 'edge' };
 export default async function handler(req) {
   const corsHeaders = {
@@ -97,6 +98,8 @@ export default async function handler(req) {
       // Optional second tick box: may results with names removed be used as evidence?
       consent_evidence: consent.evidence === true ? 'yes' : 'no',
       consent_version: String(consent.version || ''),
+      // Which scoring produced this result: a fingerprint of the calibration numbers.
+      scoring_version: scoringVersion(),
     };
     const sheetRes = await fetch(SHEETDB_URL, {
       method: 'POST',
@@ -128,6 +131,8 @@ export default async function handler(req) {
             utm_campaign: attr.utm_campaign || null,
             utm_content: attr.utm_content || null,
             referrer: attr.referrer || null,
+            result_id: String(result_id),
+            scoring_version: scoringVersion(),
           }),
         });
       } catch (e) {
