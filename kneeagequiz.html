@@ -997,7 +997,8 @@ function renderQ(){
   updateProg();
   const q=vq[qIdx];
   // Funnel: each question counted once per attempt (question id and position only, never the answer)
-  if(window.kaTrack){ window.__kaSeenQ=window.__kaSeenQ||{}; if(!window.__kaSeenQ[q.id]){ window.__kaSeenQ[q.id]=1; kaTrack('question_view',{ q:q.id, n:qIdx+1 }); } }
+  // The menopause and teen_hormonal questions send the position number only, not the question name
+  if(window.kaTrack){ window.__kaSeenQ=window.__kaSeenQ||{}; if(!window.__kaSeenQ[q.id]){ window.__kaSeenQ[q.id]=1; kaTrack('question_view',(q.id==='menopause'||q.id==='teen_hormonal')?{ n:qIdx+1 }:{ q:q.id, n:qIdx+1 }); } }
   // Micro reward from previous question
   const prev=qIdx>0?vq[qIdx-1]:null;
   const mrEl=document.getElementById('mr');
