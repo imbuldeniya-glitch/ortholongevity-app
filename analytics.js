@@ -16,6 +16,10 @@
    ============================================================================ */
 window.KA_ANALYTICS_CONFIG = {
   GA4_MEASUREMENT_ID: 'G-M4G3F0VQGN',   // kneeage.com web stream (property: ice ortho - GA4)
+  // Vercel Web Analytics page views are always on (snippet in each page's <head>).
+  // Custom events only show in Vercel on the paid Pro plan, so they are NOT sent
+  // to Vercel while this is false. Set to true on the day the team moves to Pro.
+  VERCEL_CUSTOM_EVENTS: false,
   PLAUSIBLE_DOMAIN:   '',   // e.g. 'kneeage.com'   ← paste to activate Plausible (cookieless)
   META_PIXEL_ID:      '',   // OPTIONAL / LATER — leave blank. Needs consent banner before enabling.
   TIKTOK_PIXEL_ID:    ''    // OPTIONAL / LATER — leave blank. Needs consent banner before enabling.
@@ -132,6 +136,14 @@ window.KA_ANALYTICS_CONFIG = {
 
     if (ga4Ready && window.gtag) { try { gtag('event', eventName, payload); } catch (e) {} }
     if (plausibleReady && window.plausible) { try { window.plausible(eventName, { props: payload }); } catch (e) {} }
+    if (C.VERCEL_CUSTOM_EVENTS && window.va) {
+      // Vercel allows 2 properties per event on Pro; it records UTM itself.
+      try {
+        var vd = {}, n = 0;
+        for (var vk in props) { if (props.hasOwnProperty(vk) && n < 2) { vd[vk] = props[vk]; n++; } }
+        window.va('event', { name: eventName, data: vd });
+      } catch (e) {}
+    }
     // if (metaReady)  try { fbq('trackCustom', eventName, payload); } catch(e){}
     // if (tiktokReady) try { ttq.track(eventName, payload); } catch(e){}
 
@@ -142,15 +154,32 @@ window.KA_ANALYTICS_CONFIG = {
   /* ── 4. landing_view fires on every page load ── */
   track('landing_view', { page: location.pathname });
 
-  /* ── 5. consult_cta_click auto-wired for any book-a-consultation link ── */
+  /* ── 5. Outbound clicks towards the clinic and booking pages ──
+     outbound_click fires for every link to ortholongevity.co.uk, Lanserhof
+     (lhtac.com), Cromwell Hospital, or any booking page. It records only where
+     the link goes and which page it was on. consult_cta_click is kept, unchanged
+     in meaning, for continuity with earlier Google Analytics data.           */
+  function destOf(href) {
+    var host = '', path = '';
+    try { var u = new URL(href, location.href); host = u.hostname.toLowerCase(); path = u.pathname.toLowerCase(); } catch (e) { return null; }
+    if (host === location.hostname) return null;
+    var booking = /book|appointment|consultation/.test(path);
+    if (/(^|\.)ortholongevity\.co\.uk$/.test(host)) return { dest: 'ortholongevity', booking: booking };
+    if (/(^|\.)lhtac\.com$/.test(host) || /lanserhof/.test(host)) return { dest: 'lanserhof', booking: booking };
+    if (/(^|\.)cromwellhospital\.com$/.test(host)) return { dest: 'cromwell', booking: booking };
+    if (booking) return { dest: 'other-booking', booking: true };
+    return null;
+  }
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
     var label = (a.textContent || '').trim();
+    var d = destOf(href);
+    if (d) track('outbound_click', { dest: d.dest, booking: d.booking, page: location.pathname });
     if (/ortholongevity\.co\.uk\/book-an-appointment/i.test(href) ||
         /book\s*a\s*consultation/i.test(label)) {
-      track('consult_cta_click', { href: href, label: label.slice(0, 60) });
+      track('consult_cta_click', { href: href.split('?')[0], label: label.slice(0, 60) });
     }
   }, true);
 })();
