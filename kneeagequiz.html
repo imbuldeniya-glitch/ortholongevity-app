@@ -2502,7 +2502,7 @@ async function incrementCounter(resultData){
   try {
     var rd = resultData||{};
     if(window.KA_getAttribution){ rd.attribution = window.KA_getAttribution(); }   // tie completion to source
-    if(window.kaTrack){ kaTrack('quiz_complete',{ is_teen: !!rd.isTeen }); }
+    if(window.kaTrack){ kaTrack('quiz_complete',{}); }
     fetch('/api/complete',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
