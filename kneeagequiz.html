@@ -1482,6 +1482,7 @@ function scCopyShareUrl(url) {
   }
 }
 async function scShareCard(canvas, caption, filename) {
+  kaShare('share-card');
   // Share the /r result URL (unfurls to the user's own dial); attach the canvas
   // image where the platform supports files; fall back to copying the link.
   const url = window.__shareUrl || location.origin;
@@ -1576,6 +1577,7 @@ function insertScoreCard(container, isTeen, mainValue, chronAge, tierKey, domain
     storyBtn.className = 'share-secondary-btn';
     storyBtn.textContent = '\u2193 Download Stories version (vertical)';
     storyBtn.onclick = function(){
+      kaShare('story-card');
       const sc = buildPrimeShareCard(mainValue, chronAge, domains, 'story');
       scTriggerDownload(sc, 'my-knee-age-story.png');
       scShowToast('Vertical card saved \u2014 add it to your Instagram or Facebook Story');
@@ -1587,6 +1589,7 @@ function insertScoreCard(container, isTeen, mainValue, chronAge, tierKey, domain
   copyBtn.className = 'share-secondary-btn';
   copyBtn.textContent = '\u29C9 Copy caption';
   copyBtn.onclick = function(){
+    kaShare('copy-caption');
     navigator.clipboard.writeText(caption).then(function(){
       scShowToast('Caption copied \u2014 paste into WhatsApp, Instagram or TikTok');
     });
@@ -1597,6 +1600,7 @@ function insertScoreCard(container, isTeen, mainValue, chronAge, tierKey, domain
   waBtn.className = 'share-secondary-btn';
   waBtn.textContent = 'Send via WhatsApp';
   waBtn.onclick = function(){
+    kaShare('whatsapp');
     window.open('https://wa.me/?text='+encodeURIComponent(caption), '_blank');
   };
   moreOptions.appendChild(waBtn);
@@ -2079,7 +2083,9 @@ function submitEarlyAccess(){
   if(slot) slot.innerHTML='<div style="background:rgba(29,158,117,.12);border:1px solid rgba(29,158,117,.3);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--cream);line-height:1.5">&#10003; You are on the early access list. You will hear about every feature before anyone else.</div>';
 }
 
+function kaShare(m){ if(window.kaTrack) kaTrack('share_click',{ method:m }); }
 function copyShare(txt){
+  kaShare('open-share-card');
   // Show share modal with canvas card
   showShareModal(txt);
 }
@@ -2087,6 +2093,7 @@ function copyShare(txt){
 // ── SHARE HUB FUNCTIONS ─────────────────────────────────────────────────
 
 function shareWhatsApp(){
+  kaShare('whatsapp');
   const R=calc(answers);
   const {isTeen,age,kneeAge,jhs}=R;
   const ka=isTeen?jhs:kneeAge;
@@ -2095,6 +2102,7 @@ function shareWhatsApp(){
 }
 
 function copyShareLink(){
+  kaShare('copy-link');
   const txt='Find out your Knee Age \u2014 mine might surprise you. kneeage.com';
   navigator.clipboard.writeText(txt).then(()=>{
     const btn=document.getElementById('copyLinkBtn');
@@ -2103,10 +2111,12 @@ function copyShareLink(){
 }
 
 function shareFacebook(){
+  kaShare('facebook');
   window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent('https://kneeage.com'),'_blank','width=600,height=400');
 }
 
 function shareLinkedIn(){
+  kaShare('linkedin');
   window.open('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent('https://kneeage.com'),'_blank','width=600,height=400');
 }
 
@@ -2361,18 +2371,21 @@ function showShareModal(whatsappText){
   document.body.appendChild(bg);
 
   bg.querySelector('#dlBtn').onclick=()=>{
+    kaShare('download-card');
     const a=document.createElement('a');
     a.href=cvs.toDataURL('image/png');
     a.download=`my-knee-age-${isTeen?jhs:kneeAge}.png`;
     a.click();
   };
   bg.querySelector('#waBtn').onclick=()=>{
+    kaShare('copy-whatsapp-message');
     navigator.clipboard.writeText(whatsappText).then(()=>{
       bg.querySelector('#waBtn').textContent='✓ Copied!';
       setTimeout(()=>{bg.querySelector('#waBtn').textContent='Copy WhatsApp message';},2000);
     });
   };
   bg.querySelector('#cpBtn').onclick=()=>{
+    kaShare('copy-link');
     navigator.clipboard.writeText('https://kneeage.com').then(()=>{
       bg.querySelector('#cpBtn').textContent='✓ Copied!';
       setTimeout(()=>{bg.querySelector('#cpBtn').textContent='Copy link';},2000);
