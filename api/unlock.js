@@ -14,6 +14,9 @@
 //    (matched by result_id) with SheetDB's PATCH-by-column endpoint, and the
 //    code and number onto the Supabase completions row.
 //
+// 4. Saves the two optional tick boxes from the email step (book, help) to the
+//    sheet row and the Supabase completions row.
+//
 // Nothing about the person is sent back to the browser. Fails soft: the user
 // journey never depends on this endpoint succeeding.
 import { remark, scoringVersion } from './_scoring.js';
@@ -130,8 +133,25 @@ export default async function handler(req) {
     let link = null;
     try { link = await linkPerson(resultId, email, body.check); } catch (e) { console.error('Person link error:', e.message); }
 
+    // Two optional tick boxes at the email step. Only a real tick counts as yes.
+    const it = (body.interests && typeof body.interests === 'object') ? body.interests : null;
+    const book = !!(it && it.book === true), help = !!(it && it.help === true);
+    if (it) {
+      try {
+        const SUPABASE_URL = process.env.SUPABASE_URL, KEY = process.env.SUPABASE_SERVICE_KEY;
+        if (SUPABASE_URL && KEY) {
+          await fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/completions?result_id=eq.' + encodeURIComponent(resultId), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Prefer': 'return=minimal' },
+            body: JSON.stringify({ book_interest: book, help_interest: help }),
+          });
+        }
+      } catch (e) { console.error('Interest save failed:', e.message); }
+    }
+
     const data = { email: email };
     if (link) { data.person_code = link.person_code; data.check_number = String(link.check_number); }
+    if (it) { data.book_interest = book ? 'yes' : 'no'; data.help_interest = help ? 'yes' : 'no'; }
     const res = await fetch(
       SHEETDB_URL.replace(/\/$/, '') + '/result_id/' + encodeURIComponent(resultId),
       {

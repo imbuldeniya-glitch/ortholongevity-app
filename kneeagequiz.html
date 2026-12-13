@@ -2119,6 +2119,16 @@ function showResultEmailGate(){
         onkeydown="if(event.key==='Enter')submitResultEmail()"
         style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:15px 16px;font-size:16px;color:var(--cream);font-family:var(--fb);outline:none;margin-bottom:10px"/>
       <div style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:14px;line-height:1.5">We will email your result and one reminder in twelve weeks, and add you to Dr Arj's OrthoLongevity newsletter. Unsubscribe any time. We do not sell your information. <a href="/privacy" target="_blank" rel="noopener" style="color:var(--teal-l)">Privacy notice</a></div>
+      <div style="text-align:left;margin-bottom:16px">
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(247,243,237,.75);line-height:1.6;margin-bottom:10px;cursor:pointer">
+          <input type="checkbox" id="interestBook" style="flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--teal)"/>
+          <span>Tell me when Dr Arj's book One Hour Once a Week is out</span>
+        </label>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(247,243,237,.75);line-height:1.6;cursor:pointer">
+          <input type="checkbox" id="interestHelp" style="flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--teal)"/>
+          <span>Tell me about help for knee or hip pain</span>
+        </label>
+      </div>
       <button id="resultEmailBtn" onclick="submitResultEmail()" style="width:100%;background:var(--gold);color:#173d2c;border:none;border-radius:100px;padding:16px;font-family:var(--fb);font-size:16px;font-weight:600;cursor:pointer">Show me my Knee Age &rarr;</button>
     </div>`;
   setTimeout(function(){ var i=document.getElementById('resultEmail'); if(i) i.focus(); },150);
@@ -2139,6 +2149,9 @@ function submitResultEmail(){
   if(btn){ btn.disabled=true; btn.textContent='Sending…'; }
 
   var P = window.__kaPendingReport || {};
+  // Two optional boxes, both unticked unless the person ticks them.
+  var ib=document.getElementById('interestBook'), ih=document.getElementById('interestHelp');
+  var interests={ book: !!(ib&&ib.checked), help: !!(ih&&ih.checked) };
   userEmail = val;
   if(window.kaTrack) kaTrack('email_captured',{ point:'result-gate' });
 
@@ -2148,7 +2161,7 @@ function submitResultEmail(){
   try {
     fetch('/api/unlock',{
       method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ result_id: window.__kaResultId||'', email: val, check: window.__kaCheck||null })
+      body:JSON.stringify({ result_id: window.__kaResultId||'', email: val, check: window.__kaCheck||null, interests: interests })
     }).catch(function(){});
   } catch(e){}
   try {
