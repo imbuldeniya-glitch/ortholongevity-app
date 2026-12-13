@@ -2065,7 +2065,7 @@ function submitResultEmail(){
   try {
     fetch('/api/unlock',{
       method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ result_id: window.__kaResultId||'', email: val })
+      body:JSON.stringify({ result_id: window.__kaResultId||'', email: val, check: window.__kaCheck||null })
     }).catch(function(){});
   } catch(e){}
   try {
@@ -2107,7 +2107,7 @@ function submitEarlyAccess(){
   try { sendToKit(val, P.kneeAge, P.score, P.age, P.sex, true, true); } catch(e){}
   try {
     fetch('/api/unlock',{ method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ result_id: window.__kaResultId||'', email: val }) }).catch(function(){});
+      body:JSON.stringify({ result_id: window.__kaResultId||'', email: val, check: window.__kaCheck||null }) }).catch(function(){});
   } catch(e){}
   if(window.kaTrack) kaTrack('early_access_join',{ point:'inline' });
   var slot=document.getElementById('eaSlot');
@@ -2536,6 +2536,8 @@ async function incrementCounter(resultData){
     if(window.kaTrack){ kaTrack('quiz_complete',{}); }
     if(!kaHasConsent()) return;   // nothing is stored without consent
     rd.consent={ store:true, evidence:!!window.__kaConsent.evidence, version:KA_CONSENT_VERSION };
+    // Kept for the email step, so this check can be saved against the person.
+    window.__kaCheck={ age:rd.age, sex:rd.sex, kneeAge:rd.kneeAge, answers:rd.answers };
     fetch('/api/complete',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
