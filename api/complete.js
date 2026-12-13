@@ -33,6 +33,10 @@ export default async function handler(req) {
       return new Response(JSON.stringify({ success: false, msg: 'incomplete payload' }), { status: 400, headers: corsHeaders });
     }
 
+    // Consent is asked before the first question. Without it nothing is stored.
+    const consent = (body.consent && typeof body.consent === 'object') ? body.consent : {};
+    if (consent.store !== true) return ok('skipped: no consent');
+
     const {
       result_id = '',
       email = '',
@@ -90,6 +94,9 @@ export default async function handler(req) {
       utm_campaign: String(attr.utm_campaign || ''),
       utm_content: String(attr.utm_content || ''),
       referrer: String(attr.referrer || ''),
+      // Optional second tick box: may results with names removed be used as evidence?
+      consent_evidence: consent.evidence === true ? 'yes' : 'no',
+      consent_version: String(consent.version || ''),
     };
     const sheetRes = await fetch(SHEETDB_URL, {
       method: 'POST',

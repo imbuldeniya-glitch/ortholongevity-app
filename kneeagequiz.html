@@ -60,6 +60,8 @@ body{background:var(--forest);color:var(--cream);font-family:var(--fb);font-size
 .hook-stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:6px 16px;font-size:12px;color:rgba(247,243,237,.6)}
 .hook-stat span{color:var(--teal-l);font-weight:600}
 .start-btn{display:inline-block;background:var(--teal);color:var(--w);border:none;border-radius:100px;padding:18px 44px;font-family:var(--fb);font-size:17px;font-weight:600;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;letter-spacing:.01em}
+.start-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.start-btn:disabled:hover{background:var(--teal)}
 .start-btn:hover{background:#159060;transform:translateY(-2px);box-shadow:0 12px 32px rgba(29,158,117,.35)}
 .hook-time{font-size:12px;color:var(--muted);margin-top:14px}
 .hook-surgeon{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 18px;margin-top:32px;text-align:left}
@@ -369,7 +371,7 @@ const QS = [
   {id:'age',type:'slider',domain:null,
    ey:'Let\'s start with you',txt:'How old are you?',
    sub:'This is the baseline your Knee Age is compared against.',
-   min:13,max:85,def:40,unit:'years old',lbls:['13','85'],
+   min:18,max:85,def:40,unit:'years old',lbls:['18','85'],
    reward:null},
 
   {id:'sex',type:'options',domain:null,
@@ -896,7 +898,19 @@ function showHook(){
           The Knee Age tool is most effective and useful if you aren't currently suffering from a knee injury.
         </p>
 
-        <button class="start-btn" onclick="startQuiz()" style="font-size:17px;padding:18px 48px;margin-bottom:10px">
+        <!-- CONSENT: nothing is stored unless the first box is ticked -->
+        <div style="max-width:400px;margin:0 auto 22px;text-align:left">
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(247,243,237,.75);line-height:1.6;margin-bottom:12px;cursor:pointer">
+            <input type="checkbox" id="consentStore" onchange="kaConsentChanged()" style="flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--teal)"/>
+            <span>I agree that Ice Ortho Limited may store my answers and my result, keep them so I can compare future results, email me my result and one reminder to retake the test in twelve weeks, and use results with names removed to improve the test. I can withdraw at any time. <a href="/privacy" target="_blank" rel="noopener" style="color:var(--teal-l)">Privacy notice</a></span>
+          </label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(247,243,237,.75);line-height:1.6;cursor:pointer">
+            <input type="checkbox" id="consentEvidence" onchange="kaConsentChanged()" style="flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--teal)"/>
+            <span>Optional. I also agree that my results, with names removed, may be used as evidence about knee health.</span>
+          </label>
+        </div>
+
+        <button class="start-btn" disabled onclick="startQuiz()" style="font-size:17px;padding:18px 48px;margin-bottom:10px">
           Start My Knee Age Test &rarr;
         </button>
         <div style="font-size:12px;color:var(--muted)">60 seconds &nbsp;&middot;&nbsp; Free &nbsp;&middot;&nbsp; No account needed</div>
@@ -967,10 +981,22 @@ function showHook(){
 
     </div>
   `;
+  window.__kaConsent={ store:false, evidence:false };
   loadCounter();
 }
 
+// Consent: the start button only works once the first box is ticked.
+// The second box is optional and is recorded with the completion either way.
+var KA_CONSENT_VERSION='2026-12-13';
+function kaConsentChanged(){
+  var a=document.getElementById('consentStore'), b=document.getElementById('consentEvidence');
+  window.__kaConsent={ store:!!(a&&a.checked), evidence:!!(b&&b.checked) };
+  var btn=document.querySelector('.start-btn'); if(btn) btn.disabled=!window.__kaConsent.store;
+}
+function kaHasConsent(){ return !!(window.__kaConsent&&window.__kaConsent.store); }
+
 function startQuiz(){
+  if(!kaHasConsent()) return;
   phase='quiz'; qIdx=0; answers={}; window.__kaSeenQ={};
   document.getElementById('app').innerHTML=`
     <div style="padding-top:16px">
@@ -2009,8 +2035,8 @@ function showResultEmailGate(){
       <input type="email" id="resultEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" value="${known.replace(/"/g,'&quot;')}"
         onkeydown="if(event.key==='Enter')submitResultEmail()"
         style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:15px 16px;font-size:16px;color:var(--cream);font-family:var(--fb);outline:none;margin-bottom:10px"/>
+      <div style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:14px;line-height:1.5">We will email your result and one reminder in twelve weeks, and add you to Dr Arj's OrthoLongevity newsletter. Unsubscribe any time. We do not sell your information. <a href="/privacy" target="_blank" rel="noopener" style="color:var(--teal-l)">Privacy notice</a></div>
       <button id="resultEmailBtn" onclick="submitResultEmail()" style="width:100%;background:var(--gold);color:#173d2c;border:none;border-radius:100px;padding:16px;font-family:var(--fb);font-size:16px;font-weight:600;cursor:pointer">Show me my Knee Age &rarr;</button>
-      <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5">No spam. Unsubscribe any time. We never share your data.</div>
     </div>`;
   setTimeout(function(){ var i=document.getElementById('resultEmail'); if(i) i.focus(); },150);
 }
@@ -2064,6 +2090,7 @@ function joinEarlyAccess(){
   if(document.getElementById('eaEmail')) { document.getElementById('eaEmail').focus(); return; }
   slot.innerHTML=
     '<input type="email" id="eaEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" onkeydown="if(event.key===\'Enter\')submitEarlyAccess()" style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:13px 15px;font-size:15px;color:var(--cream);font-family:var(--fb);outline:none;margin-bottom:8px"/>'
+    +'<div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5">We will add you to Dr Arj\'s OrthoLongevity newsletter. Unsubscribe any time.</div>'
     +'<button id="eaBtn" onclick="submitEarlyAccess()" style="width:100%;background:var(--teal);color:var(--w);border:none;border-radius:100px;padding:13px;font-family:var(--fb);font-size:15px;font-weight:500;cursor:pointer">Add me to the list &rarr;</button>';
   setTimeout(function(){ var i=document.getElementById('eaEmail'); if(i) i.focus(); },100);
 }
@@ -2507,6 +2534,8 @@ async function incrementCounter(resultData){
     var rd = resultData||{};
     if(window.KA_getAttribution){ rd.attribution = window.KA_getAttribution(); }   // tie completion to source
     if(window.kaTrack){ kaTrack('quiz_complete',{}); }
+    if(!kaHasConsent()) return;   // nothing is stored without consent
+    rd.consent={ store:true, evidence:!!window.__kaConsent.evidence, version:KA_CONSENT_VERSION };
     fetch('/api/complete',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -2518,65 +2547,11 @@ async function incrementCounter(resultData){
 // ── Email gate ──────────────────────────────────────────────────────────────
 let userEmail = '';
 
-function showEmailGate(){
-  document.getElementById('app').innerHTML=`
-    <div style="padding-top:16px;animation:fu .4s ease both">
-      
-      <div style="text-align:center;margin-bottom:28px">
-        <div style="font-family:var(--fd);font-size:28px;font-weight:700;color:var(--cream);margin-bottom:8px">Where should we send your result?</div>
-        <div style="font-size:14px;color:rgba(247,243,237,.6);line-height:1.6;max-width:340px;margin:0 auto">Your Knee Age result will be emailed to you so you can save it, share it, and track your progress over time.</div>
-      </div>
-      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px">
-        <div style="margin-bottom:14px">
-          <label style="display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:6px;letter-spacing:.04em;text-transform:uppercase">Your email address</label>
-          <input type="email" id="emailInput" placeholder="you@example.com"
-            style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--cream);font-family:var(--fb);outline:none"
-            onkeydown="if(event.key==='Enter')submitEmail()"/>
-        </div>
-        <button onclick="submitEmail()" style="width:100%;background:var(--teal);color:var(--w);border:none;border-radius:100px;padding:15px;font-family:var(--fb);font-size:16px;font-weight:500;cursor:pointer;transition:background .2s">
-          Get My Knee Age &rarr;
-        </button>
-        <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5">
-          No spam. Your result is emailed once. You can unsubscribe any time.<br/>
-          <span style="opacity:.6">We never share your data.</span>
-        </div>
-      </div>
-      <div style="margin-top:16px;text-align:center">
-        <button onclick="skipEmail()" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;font-family:var(--fb);text-decoration:underline">
-          Skip — just show me my result
-        </button>
-      </div>
-    </div>`;
-  setTimeout(()=>{
-    const inp = document.getElementById('emailInput');
-    if(inp) inp.focus();
-  },200);
-}
-
 function isEmailCompleted(email){
   try{
     const done = JSON.parse(localStorage.getItem('kneeage_completed_emails')||'[]');
     return done.includes(email.toLowerCase());
   }catch(e){return false;}
-}
-
-function submitEmail(){
-  const inp = document.getElementById('emailInput');
-  if(!inp) return;
-  const val = inp.value.trim();
-  if(!val || !val.includes('@')){
-    inp.style.borderColor='rgba(224,85,85,.6)';
-    inp.placeholder='Please enter a valid email';
-    return;
-  }
-  if(isEmailCompleted(val)){
-    showEmailBlockedMessage();
-    return;
-  }
-  userEmail = val;
-  if(window.kaTrack) kaTrack('email_captured',{ point:'quiz-gate' });
-  sendToKit(val);
-  startQuizFromGate();
 }
 
 function showEmailBlockedMessage(){
@@ -2587,11 +2562,6 @@ function showEmailBlockedMessage(){
       <div style="font-size:14px;color:rgba(247,243,237,.6);line-height:1.6;max-width:360px;margin:0 auto 28px">To take it again please use a different email address.</div>
       <button onclick="showHook()" style="background:none;border:1px solid rgba(255,255,255,.15);border-radius:100px;padding:13px 28px;font-family:var(--fb);font-size:15px;font-weight:500;cursor:pointer;color:var(--muted);transition:background .2s,border-color .2s">← Go back</button>
     </div>`;
-}
-
-function skipEmail(){
-  userEmail = '';
-  startQuizFromGate();
 }
 
 function sendToKit(email, kneeAge, score, age, sex, unlocked, earlyAccess){
@@ -2619,21 +2589,6 @@ function sendToKit(email, kneeAge, score, age, sex, unlocked, earlyAccess){
   }).catch(()=>{});
 }
 
-function startQuizFromGate(){
-  phase='quiz'; qIdx=0; answers={}; window.__kaSeenQ={};
-  answers._email = userEmail;
-  document.getElementById('app').innerHTML=`
-    <div style="padding-top:16px">
-      <div class="prog-wrap" id="pw">
-        <div class="prog-top"><span class="prog-txt" id="pt">Question 1</span><span class="prog-pct" id="pp">0%</span></div>
-        <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
-      </div>
-      <div id="mr"></div>
-      <div id="qc"></div>
-    </div>`;
-  renderQ();
-}
-
 // ── Read email from URL if coming from Kit incentive link ────────────────
 (function(){
   const params = new URLSearchParams(window.location.search);
@@ -2653,6 +2608,7 @@ setTimeout(()=>{
   const btn = document.querySelector('.start-btn');
   if(btn){
     btn.onclick = function(){
+      if(!kaHasConsent()) return;
       userEmail = window._prefilledEmail || '';
       if(userEmail && isEmailCompleted(userEmail)){
         showEmailBlockedMessage();
