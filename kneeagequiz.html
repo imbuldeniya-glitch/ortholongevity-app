@@ -968,7 +968,7 @@ function showHook(){
 }
 
 function startQuiz(){
-  phase='quiz'; qIdx=0; answers={};
+  phase='quiz'; qIdx=0; answers={}; window.__kaSeenQ={};
   document.getElementById('app').innerHTML=`
     <div style="padding-top:16px">
       <div class="prog-wrap" id="pw">
@@ -996,6 +996,8 @@ function renderQ(){
   if(qIdx>=vq.length){showResult();return;}
   updateProg();
   const q=vq[qIdx];
+  // Funnel: each question counted once per attempt (question id and position only, never the answer)
+  if(window.kaTrack){ window.__kaSeenQ=window.__kaSeenQ||{}; if(!window.__kaSeenQ[q.id]){ window.__kaSeenQ[q.id]=1; kaTrack('question_view',{ q:q.id, n:qIdx+1 }); } }
   // Micro reward from previous question
   const prev=qIdx>0?vq[qIdx-1]:null;
   const mrEl=document.getElementById('mr');
@@ -2601,7 +2603,7 @@ function sendToKit(email, kneeAge, score, age, sex, unlocked, earlyAccess){
 }
 
 function startQuizFromGate(){
-  phase='quiz'; qIdx=0; answers={};
+  phase='quiz'; qIdx=0; answers={}; window.__kaSeenQ={};
   answers._email = userEmail;
   document.getElementById('app').innerHTML=`
     <div style="padding-top:16px">
