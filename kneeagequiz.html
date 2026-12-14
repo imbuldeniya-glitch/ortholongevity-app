@@ -777,11 +777,6 @@ function getMenoPanel(s){
   };
   return P[s]||null;
 }
-function getTeenHorPanel(s){
-  if(s==='absent')return{lbl:'Absent periods — important to discuss with your doctor',c:'#e05555',bg:'rgba(226,75,74,.08)',bdr:'rgba(226,75,74,.3)',body:'Absent periods in active young women can signal that the body isn\'t getting enough energy to support training and normal function — affecting bone density and joint healing. Please speak to your doctor.',cta:'Speak to your doctor'};
-  if(s==='irregular')return{lbl:'Irregular periods and joint health',c:'#e09a3a',bg:'rgba(186,117,23,.08)',bdr:'rgba(186,117,23,.3)',body:'Irregular periods in active teenagers can be an early sign of energy imbalance. Worth monitoring and discussing with your doctor if you\'re in regular sport.',cta:null};
-  return null;
-}
 function getHyperPanel(s){
   if(s!=='high'&&s!=='moderate')return null;
   return{lbl:'Hypermobility and your knees',c:'#7f77dd',bg:'rgba(127,119,221,.08)',bdr:'rgba(127,119,221,.3)',body:'Flexible joints need strong muscles to compensate for what ligaments can\'t provide. Strength training is your primary treatment.',cta:null};
@@ -1729,7 +1724,6 @@ function showResult(){
   // Info panels
   const panels=[];
   if(menoStatus&&menoStatus!=='pre'&&menoStatus!=='unsure'){const p=getMenoPanel(menoStatus);if(p)panels.push(p);}
-  if(teenHorStatus){const p=getTeenHorPanel(teenHorStatus);if(p)panels.push(p);}
   if(hypermobile){const p=getHyperPanel(hypermobile);if(p)panels.push(p);}
   const gp=getFamilyPanel(familyRisk);if(gp)panels.push(gp);
 
