@@ -724,7 +724,7 @@ function opportunityCopy(model){
       text:'Your family history is the biggest single factor here. You cannot change your genes, but they set the timeline, not the outcome. The patients who do best start earlier on the things they can change. For you that is '+PRIME_META[tm].name+', where your answers show the most room. Acting now is worth more than acting harder later.'};
   }
   return {template:'injury',driver,
-    text:'Your answers about the knee itself are the biggest factor in your score. That is less about training and more about getting the right eyes on it. I would have this looked at before adding load. This is not a diagnosis. It is a prompt to check.'};
+    text:'Your answers about the knee itself are the biggest factor in your score. This is not a diagnosis.'};
 }
 
 // ── Verdict ───────────────────────────────────────────────────────────────────
@@ -842,10 +842,8 @@ function buildPrimeBreakdown(R){
   }
   var bars=PRIME_ORDER.map(bar).join('');
   var opp=opportunityCopy(model);
-  var oppCta=(opp.template==='injury'||opp.template==='genetic')
-    ? '<a class="pby-opp-cta" href="'+CONSULT+'" target="_blank" rel="noopener">Book an assessment →</a>' : '';
   var oppCard='<div class="pby-opp"><div class="pby-opp-h">Your biggest opportunity</div>'
-    +'<div class="pby-opp-body">'+opp.text+'</div>'+oppCta+'</div>';
+    +'<div class="pby-opp-body">'+opp.text+'</div></div>';
   return '<div class="prime-breakdown" id="primeBreakdown">'
     +'<div class="pb-h">What’s driving your score</div>'
     +'<div class="pb-sub">Each domain’s effect on your Knee Age, in years. Green makes your knees younger, amber older.</div>'
