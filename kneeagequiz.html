@@ -1870,26 +1870,6 @@ function showResult(){
     </div>
 
     <div class="cta-wrap">
-      ${isTeen ? `
-      <div class="cta-ey" style="color:#afa9ec">OrthoLongevity™</div>
-      <h2 class="cta-h" style="font-size:clamp(18px,4vw,22px)">Join the waitlist.<br/><em>Your Knee Age is waiting.</em></h2>
-      <p class="cta-sub">The OrthoLongevity™ programme is designed for adults 18 and over. When you turn 18, your full Knee Age result, personalised plan, and programme access will be ready for you. Join the waitlist now.</p>
-      <div style="background:rgba(127,119,221,.1);border:1px solid rgba(127,119,221,.25);border-radius:12px;padding:14px 16px;margin-bottom:14px;text-align:left;font-size:13px;color:rgba(247,243,237,.75);line-height:1.6">
-        <div style="font-weight:500;color:rgba(175,169,236,.9);margin-bottom:4px">In the meantime:</div>
-        The five drivers on your result page are exactly the same ones adults work on. Strength training, sleep, nutrition, and managing sport load well now will compound across decades. Share the quiz link with friends and family — encourage them to find out their Knee Age or Joint Health Score too.
-      </div>
-      <button class="cta-primary" style="background:rgba(127,119,221,.8)" onclick="joinEarlyAccess()">Join the early access list →</button>
-      <div id="eaSlot" style="margin-top:10px"></div>
-      <div class="cta-secondary">Be first in the world to access the full app</div>
-      ` : `
-      <div class="cta-ey">OrthoLongevity™ App</div>
-      <h2 class="cta-h">You are<br/><em>first in the world.</em></h2>
-      <p class="cta-sub" style="margin-bottom:16px">The OrthoLongevity™ app does not exist yet. You are among the first people on earth to receive a Knee Age score — and the first who will access the full platform when it launches.</p>
-      <button class="cta-primary" onclick="joinEarlyAccess()">Stay on the early access list →</button>
-      <div id="eaSlot" style="margin-top:10px"></div>
-      <div class="cta-secondary">Join the early access list — founding member pricing available</div>
-      `}
-
       <!-- SURGICAL PHOTO -->
       <div style="margin:20px 0;border-radius:16px;overflow:hidden;position:relative">
         <picture><source srcset="/images/dr-arj-surgery.webp" type="image/webp"><img src="/images/dr-arj-surgery.jpg" alt="Dr Arj Imbuldeniya in surgery" style="width:100%;height:220px;object-fit:cover;object-position:center 20%;display:block" width="900" height="687" loading="lazy" decoding="async"/></picture>
@@ -2142,43 +2122,6 @@ function submitResultEmail(){
 
   if(window.kaTrack) kaTrack('report_unlocked',{});
   revealReport();   // same page, no redirect, no reload, no new tab
-}
-
-// ── Early access — always inline, never a new tab ────────────────────────────
-function joinEarlyAccess(){
-  var slot = document.getElementById('eaSlot'); if(!slot) return;
-  if(userEmail){
-    // Already given at the gate — do not ask twice. Acknowledge and re-tag.
-    try { var P=window.__kaPendingReport||{}; sendToKit(userEmail, P.kneeAge, P.score, P.age, P.sex, true, true); } catch(e){}
-    if(window.kaTrack) kaTrack('early_access_join',{ point:'already-known' });
-    slot.innerHTML='<div style="background:rgba(29,158,117,.12);border:1px solid rgba(29,158,117,.3);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--cream);line-height:1.5">&#10003; You are on the early access list as <strong>'+userEmail.replace(/</g,'&lt;')+'</strong>. Nothing else to do.</div>';
-    return;
-  }
-  if(document.getElementById('eaEmail')) { document.getElementById('eaEmail').focus(); return; }
-  slot.innerHTML=
-    '<input type="email" id="eaEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" onkeydown="if(event.key===\'Enter\')submitEarlyAccess()" style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:13px 15px;font-size:15px;color:var(--cream);font-family:var(--fb);outline:none;margin-bottom:8px"/>'
-    +'<div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5">We will add you to Dr Arj\'s OrthoLongevity newsletter. Unsubscribe any time.</div>'
-    +'<button id="eaBtn" onclick="submitEarlyAccess()" style="width:100%;background:var(--teal);color:var(--w);border:none;border-radius:100px;padding:13px;font-family:var(--fb);font-size:15px;font-weight:500;cursor:pointer">Add me to the list &rarr;</button>';
-  setTimeout(function(){ var i=document.getElementById('eaEmail'); if(i) i.focus(); },100);
-}
-
-function submitEarlyAccess(){
-  var inp=document.getElementById('eaEmail'); if(!inp) return;
-  var val=(inp.value||'').trim();
-  if(!val || val.indexOf('@')<1 || val.indexOf('.')<0){
-    inp.style.borderColor='rgba(224,85,85,.6)'; inp.value=''; inp.placeholder='Please enter a valid email'; return;
-  }
-  var btn=document.getElementById('eaBtn'); if(btn){ btn.disabled=true; btn.textContent='Adding…'; }
-  userEmail = val;
-  var P = window.__kaPendingReport || {};
-  try { sendToKit(val, P.kneeAge, P.score, P.age, P.sex, true, true); } catch(e){}
-  try {
-    fetch('/api/unlock',{ method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ result_id: window.__kaResultId||'', email: val, check: window.__kaCheck||null }) }).catch(function(){});
-  } catch(e){}
-  if(window.kaTrack) kaTrack('early_access_join',{ point:'inline' });
-  var slot=document.getElementById('eaSlot');
-  if(slot) slot.innerHTML='<div style="background:rgba(29,158,117,.12);border:1px solid rgba(29,158,117,.3);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--cream);line-height:1.5">&#10003; You are on the early access list. You will hear about every feature before anyone else.</div>';
 }
 
 function kaShare(m){ if(window.kaTrack) kaTrack('share_click',{ method:m }); }
