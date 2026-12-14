@@ -724,7 +724,7 @@ function opportunityCopy(model){
       text:'Your family history is the biggest single factor here. You cannot change your genes, but they set the timeline, not the outcome. The patients who do best start earlier on the things they can change. For you that is '+PRIME_META[tm].name+', where your answers show the most room. Acting now is worth more than acting harder later.'};
   }
   return {template:'injury',driver,
-    text:'Your answers about the knee itself are the biggest factor in your score. That is less about training and more about getting the right eyes on it. I would have this looked at before adding load. This is not a diagnosis. It is a prompt to check.'};
+    text:'Your answers about the knee itself are the biggest factor in your score. This is not a diagnosis.'};
 }
 
 // ── Verdict ───────────────────────────────────────────────────────────────────
@@ -748,23 +748,23 @@ function getStatus(diff,isTeen,jhs,age){
   if(diff<=-4) return {color:'#27a96c',heroColor:'#27a96c',
     statusLine:`You have the joints of ${_an(kAge)} ${kAge}-year-old.`,
     reaction:'Outstanding. Your joints are biologically younger than your age — and that is built, not luck.',
-    identity:'Your strength, nutrition, sleep, and biology are all working together. This result puts you ahead of most people your age by years. The goal now is to protect it — because muscle mass, bone density, and cartilage all change with age even in people who look after themselves. The OrthoLongevity™ app is being built to track your score over time, catch early dips before they become trends, and keep you in this tier for as long as possible. You are among the first people on earth to receive a Knee Age score. You will be first in line when it launches. Share kneeage.com with someone you care about — it takes 60 seconds and might be the most useful thing they do this year.',badge:'Elite joint health'};
+    identity:'Your strength, nutrition, sleep, and biology are all working together. This result puts you ahead of most people your age by years. The goal now is to protect it — because muscle mass, bone density, and cartilage all change with age even in people who look after themselves. Share kneeage.com with someone you care about — it takes 60 seconds and might be the most useful thing they do this year.',badge:'Elite joint health'};
   if(diff<=-1) return {color:'#27a96c',heroColor:'#5dcaa5',
     statusLine:`You have the joints of ${_an(kAge)} ${kAge}-year-old.`,
     reaction:'Good result. Your habits are making a measurable difference.',
-    identity:'You are ahead of your age and your biology is working in your favour. Nutrition, movement, sleep, and body composition are all contributing to a younger joint age. To push into elite territory, progressive strength training and reducing inflammatory load are your two highest-leverage moves. Small consistent improvements compound over time. The OrthoLongevity™ app will give you a personalised roadmap to push your score further and protect it as you age. You are already on the list. Share kneeage.com with someone you care about — knowing your Knee Age is the first step. Most people never take it.',badge:'Above average'};
+    identity:'You are ahead of your age and your biology is working in your favour. Nutrition, movement, sleep, and body composition are all contributing to a younger joint age. To push into elite territory, progressive strength training and reducing inflammatory load are your two highest-leverage moves. Small consistent improvements compound over time. Share kneeage.com with someone you care about — knowing your Knee Age is the first step. Most people never take it.',badge:'Above average'};
   if(diff<=0) return {color:'#e09a3a',heroColor:'#e09a3a',
     statusLine:'Your knees are ageing in line with your chronological age.',
     reaction:'This is where most people sit. The good news — it moves.',
-    identity:'Your score tells us the biology beneath the surface — cartilage, muscle mass, hormonal balance, inflammation — is working, but there is real room to improve. Strength training, better sleep, and anti-inflammatory nutrition are the three highest-impact changes you can make right now. Each one shifts your score in the right direction. The OrthoLongevity™ app is being built to give you a structured, personalised plan targeting the specific drivers behind your score. You will be among the first to access it. In the meantime, visit my YouTube channel and Substack for free guidance on exactly this. Share kneeage.com with someone who should know their number.',badge:'Average'};
+    identity:'Your score tells us the biology beneath the surface — cartilage, muscle mass, hormonal balance, inflammation — is working, but there is real room to improve. Strength training, better sleep, and anti-inflammatory nutrition are the three highest-impact changes you can make right now. Each one shifts your score in the right direction. In the meantime, visit my YouTube channel and Substack for free guidance on exactly this. Share kneeage.com with someone who should know their number.',badge:'Average'};
   if(diff<=4) return {color:'#e09a3a',heroColor:'#e09a3a',
     statusLine:'Your joints are ageing slightly ahead of your chronological age.',
     reaction:'Your joints are ageing faster than they should. The earlier you know, the more you can do.',
-    identity:'A Knee Age a few years ahead of your actual age is common — and importantly, it is reversible. Strength, nutrition, sleep, inflammation, and body weight are all levers that can move your score younger. Addressing even two or three of them consistently makes a meaningful difference. The OrthoLongevity™ app is being designed specifically for people in your position — a personalised plan targeting your individual drivers to bring your Knee Age down. You will be among the very first to access it. For free guidance now, visit my YouTube channel and Substack. Share kneeage.com with someone who matters to you — most people your age have no idea what their joints are doing. You now do. That is already an advantage.',badge:'Needs some adjustment'};
+    identity:'A Knee Age a few years ahead of your actual age is common — and importantly, it is reversible. Strength, nutrition, sleep, inflammation, and body weight are all levers that can move your score younger. Addressing even two or three of them consistently makes a meaningful difference. For free guidance now, visit my YouTube channel and Substack. Share kneeage.com with someone who matters to you — most people your age have no idea what their joints are doing. You now do. That is already an advantage.',badge:'Needs some adjustment'};
   return {color:'#e05555',heroColor:'#e05555',
     statusLine:'Your joints are showing signs of accelerated ageing.',
     reaction:'Your joints need attention — but you found out at exactly the right time.',
-    identity:'A Knee Age this far ahead of your chronological age is a clear signal — and it is not a fixed outcome. The factors driving an older Knee Age are directly addressable: strength, muscle mass, nutrition, inflammation, sleep, weight, and stress. The biology can change. That is not a promise — it is what the evidence shows and what I see in clinical practice every week. The OrthoLongevity™ app is being built specifically for people in your position — a structured programme targeting every driver behind your score. You will be first to access it. For free guidance right now, visit my YouTube channel and Substack. If you have joint pain, stiffness, or swelling that concerns you, please do not wait — book a consultation at ortholongevity.co.uk or speak to your GP. Most people find out too late. You just found out at exactly the right time.',badge:'Needs attention'};
+    identity:'A Knee Age this far ahead of your chronological age is a clear signal — and it is not a fixed outcome. The factors driving an older Knee Age are directly addressable: strength, muscle mass, nutrition, inflammation, sleep, weight, and stress. The biology can change. That is not a promise — it is what the evidence shows and what I see in clinical practice every week. For free guidance right now, visit my YouTube channel and Substack. Most people find out too late. You just found out at exactly the right time.',badge:'Needs attention'};
 }
 
 // ── Info panels ───────────────────────────────────────────────────────────────
@@ -772,15 +772,10 @@ function getMenoPanel(s){
   const P={
     peri:{lbl:'Perimenopausal joint health',c:'#e09a3a',bg:'rgba(186,117,23,.08)',bdr:'rgba(186,117,23,.3)',body:'Oestrogen fluctuation directly affects cartilage. Strength training and protein are your biggest levers now.',cta:null},
     post_nat:{lbl:'Post-menopausal joint health',c:'#e09a3a',bg:'rgba(186,117,23,.08)',bdr:'rgba(186,117,23,.3)',body:'Sustained oestrogen loss accelerates cartilage wear. Strength training is the single most effective response.',cta:null},
-    post_early:{lbl:'Early or surgical menopause — elevated joint risk',c:'#e05555',bg:'rgba(226,75,74,.08)',bdr:'rgba(226,75,74,.3)',body:'The highest-risk hormonal category for joints. Acting early makes the biggest difference.',cta:'Book a 360 Assessment at Lanserhof Mayfair'},
+    post_early:{lbl:'Early or surgical menopause — elevated joint risk',c:'#e05555',bg:'rgba(226,75,74,.08)',bdr:'rgba(226,75,74,.3)',body:'The highest-risk hormonal category for joints. Acting early makes the biggest difference.',cta:null},
     hrt:{lbl:'HRT and joint health',c:'#27a96c',bg:'rgba(29,158,117,.08)',bdr:'rgba(29,158,117,.3)',body:'HRT protects cartilage in perimenopausal and post-menopausal women \u2014 that\'s in your result. Strength training alongside it maximises the benefit.',cta:null},
   };
   return P[s]||null;
-}
-function getTeenHorPanel(s){
-  if(s==='absent')return{lbl:'Absent periods — important to discuss with your doctor',c:'#e05555',bg:'rgba(226,75,74,.08)',bdr:'rgba(226,75,74,.3)',body:'Absent periods in active young women can signal that the body isn\'t getting enough energy to support training and normal function — affecting bone density and joint healing. Please speak to your doctor.',cta:'Speak to your doctor'};
-  if(s==='irregular')return{lbl:'Irregular periods and joint health',c:'#e09a3a',bg:'rgba(186,117,23,.08)',bdr:'rgba(186,117,23,.3)',body:'Irregular periods in active teenagers can be an early sign of energy imbalance. Worth monitoring and discussing with your doctor if you\'re in regular sport.',cta:null};
-  return null;
 }
 function getHyperPanel(s){
   if(s!=='high'&&s!=='moderate')return null;
@@ -796,12 +791,11 @@ const ACTS={
   bio:{title:'Improve your biological input',sub:'Sleep, nutrition, and weight influence how much inflammation your joints deal with every day. Getting these right is the foundation everything else builds on.',d:'bio'},
   move:{title:'Move more, sit less',sub:'Regular movement keeps the fluid in your cartilage circulating. Break up sitting every 45 minutes — even a short walk or ten squats makes a difference.',d:'move'},
   strength:{title:'Build strength — this is the biggest lever',sub:'Strong muscles protect your knees more than any supplement or injection. Two sessions per week of progressive resistance training changes your joint trajectory.',d:'strength'},
-  injury:{title:'Previous injury or pain above 4 — get an assessment',sub:'Significant injury history or ongoing pain is worth a one-off clinical assessment before starting a new loading programme.',d:'injury'},
   genetic:{title:'Family history — start earlier, not differently',sub:'If joint problems run in your family, the same steps protect your joints — just with more urgency. Start now rather than waiting for symptoms.',d:'genetic'},
 };
 function getTopActions(domains,pain){
   return Object.entries(domains)
-    .filter(([k,v])=>!(k==='injury'&&pain<4&&v>60))
+    .filter(([k])=>k!=='injury')
     .sort((a,b)=>a[1]-b[1]).slice(0,3)
     .map(([k])=>ACTS[k]);
 }
@@ -842,10 +836,8 @@ function buildPrimeBreakdown(R){
   }
   var bars=PRIME_ORDER.map(bar).join('');
   var opp=opportunityCopy(model);
-  var oppCta=(opp.template==='injury'||opp.template==='genetic')
-    ? '<a class="pby-opp-cta" href="'+CONSULT+'" target="_blank" rel="noopener">Book an assessment →</a>' : '';
   var oppCard='<div class="pby-opp"><div class="pby-opp-h">Your biggest opportunity</div>'
-    +'<div class="pby-opp-body">'+opp.text+'</div>'+oppCta+'</div>';
+    +'<div class="pby-opp-body">'+opp.text+'</div></div>';
   return '<div class="prime-breakdown" id="primeBreakdown">'
     +'<div class="pb-h">What’s driving your score</div>'
     +'<div class="pb-sub">Each domain’s effect on your Knee Age, in years. Green makes your knees younger, amber older.</div>'
@@ -957,32 +949,6 @@ function showHook(){
           <div style="font-family:var(--fd);font-size:22px;font-weight:700;color:var(--teal-l)">4.9★</div>
           <div style="font-size:10px;color:var(--muted);margin-top:3px;line-height:1.3">patient rating</div>
         </div>
-      </div>
-
-      <!-- COMING SOON TEASER -->
-      <div style="background:rgba(29,158,117,.06);border:1px solid rgba(29,158,117,.15);border-radius:16px;padding:16px 18px;margin-bottom:16px">
-        <div style="font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-l);margin-bottom:10px">By completing this assessment you unlock early access to</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(247,243,237,.7)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M3 20h18"/><path d="M7 20v-7M12 20V5M17 20v-10"/></svg>Weekly Knee Age tracking
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(247,243,237,.7)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Personalised strength plan
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(247,243,237,.7)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M5 19C5 9.5 12.5 4 20 4c0 7.5-5.5 15-15 15z"/><path d="M5 19c3-5.5 7-9.5 11-12"/></svg>Nutrition & supplement guide
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(247,243,237,.7)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>12-week OrthoLongevity™ programme
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(247,243,237,.7)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M12 3.5s6 6.3 6 10.7a6 6 0 0 1-12 0C6 9.8 12 3.5 12 3.5z"/></svg>Biological therapies guide
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(247,243,237,.7)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 11l10-5M7 13l10 5"/></svg>AI-powered joint insights
-          </div>
-        </div>
-        <div style="margin-top:10px;font-size:11px;color:rgba(247,243,237,.4)">Early access · First to know · Before public launch</div>
       </div>
 
       <!-- WHY THESE QUESTIONS -->
@@ -1758,7 +1724,6 @@ function showResult(){
   // Info panels
   const panels=[];
   if(menoStatus&&menoStatus!=='pre'&&menoStatus!=='unsure'){const p=getMenoPanel(menoStatus);if(p)panels.push(p);}
-  if(teenHorStatus){const p=getTeenHorPanel(teenHorStatus);if(p)panels.push(p);}
   if(hypermobile){const p=getHyperPanel(hypermobile);if(p)panels.push(p);}
   const gp=getFamilyPanel(familyRisk);if(gp)panels.push(gp);
 
@@ -1899,26 +1864,6 @@ function showResult(){
     </div>
 
     <div class="cta-wrap">
-      ${isTeen ? `
-      <div class="cta-ey" style="color:#afa9ec">OrthoLongevity™</div>
-      <h2 class="cta-h" style="font-size:clamp(18px,4vw,22px)">Join the waitlist.<br/><em>Your Knee Age is waiting.</em></h2>
-      <p class="cta-sub">The OrthoLongevity™ programme is designed for adults 18 and over. When you turn 18, your full Knee Age result, personalised plan, and programme access will be ready for you. Join the waitlist now.</p>
-      <div style="background:rgba(127,119,221,.1);border:1px solid rgba(127,119,221,.25);border-radius:12px;padding:14px 16px;margin-bottom:14px;text-align:left;font-size:13px;color:rgba(247,243,237,.75);line-height:1.6">
-        <div style="font-weight:500;color:rgba(175,169,236,.9);margin-bottom:4px">In the meantime:</div>
-        The five drivers on your result page are exactly the same ones adults work on. Strength training, sleep, nutrition, and managing sport load well now will compound across decades. Share the quiz link with friends and family — encourage them to find out their Knee Age or Joint Health Score too.
-      </div>
-      <button class="cta-primary" style="background:rgba(127,119,221,.8)" onclick="joinEarlyAccess()">Join the early access list →</button>
-      <div id="eaSlot" style="margin-top:10px"></div>
-      <div class="cta-secondary">Be first in the world to access the full app</div>
-      ` : `
-      <div class="cta-ey">OrthoLongevity™ App</div>
-      <h2 class="cta-h">You are<br/><em>first in the world.</em></h2>
-      <p class="cta-sub" style="margin-bottom:16px">The OrthoLongevity™ app does not exist yet. You are among the first people on earth to receive a Knee Age score — and the first who will access the full platform when it launches.</p>
-      <button class="cta-primary" onclick="joinEarlyAccess()">Stay on the early access list →</button>
-      <div id="eaSlot" style="margin-top:10px"></div>
-      <div class="cta-secondary">Join the early access list — founding member pricing available</div>
-      `}
-
       <!-- SURGICAL PHOTO -->
       <div style="margin:20px 0;border-radius:16px;overflow:hidden;position:relative">
         <picture><source srcset="/images/dr-arj-surgery.webp" type="image/webp"><img src="/images/dr-arj-surgery.jpg" alt="Dr Arj Imbuldeniya in surgery" style="width:100%;height:220px;object-fit:cover;object-position:center 20%;display:block" width="900" height="687" loading="lazy" decoding="async"/></picture>
@@ -1927,48 +1872,6 @@ function showResult(){
           <div style="font-size:10px;color:var(--teal-l);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Surgery-last. Not surgery-never.</div>
           <div style="font-family:var(--fd);font-size:15px;color:var(--cream);font-weight:700;line-height:1.3">"Most of the surgery I perform could have been prevented. This is why I built this."</div>
           <div style="font-size:11px;color:rgba(247,243,237,.55);margin-top:4px">Dr Arj Imbuldeniya · Consultant Orthopaedic Surgeon</div>
-        </div>
-      </div>
-
-      <!-- WHAT'S COMING -->
-      <div style="background:rgba(29,158,117,.06);border:1px solid rgba(29,158,117,.15);border-radius:16px;padding:18px;margin-bottom:16px">
-        <div style="font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-l);margin-bottom:12px">World-first · What's coming in the full app</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
-          <div style="font-size:12px;color:rgba(247,243,237,.75);line-height:1.5">
-            <strong style="color:var(--cream);font-size:12px">Weekly Knee Age tracking</strong><br/>
-            Updated every 90 seconds a week
-          </div>
-          <div style="font-size:12px;color:rgba(247,243,237,.75);line-height:1.5">
-            <strong style="color:var(--cream);font-size:12px">Personalised strength plan</strong><br/>
-            Built on your exact R.E.P.A.I.R.™ stage
-          </div>
-          <div style="font-size:12px;color:rgba(247,243,237,.75);line-height:1.5">
-            <strong style="color:var(--cream);font-size:12px">Nutrition & supplements</strong><br/>
-            Evidence-based, dose-specific
-          </div>
-          <div style="font-size:12px;color:rgba(247,243,237,.75);line-height:1.5">
-            <strong style="color:var(--cream);font-size:12px">Biological therapies guide</strong><br/>
-            PRP, Arthrosamid, shockwave & more
-          </div>
-          <div style="font-size:12px;color:rgba(247,243,237,.75);line-height:1.5">
-            <strong style="color:var(--cream);font-size:12px">Genomic risk layer</strong><br/>
-            With Cromwell Hospital
-          </div>
-          <div style="font-size:12px;color:rgba(247,243,237,.75);line-height:1.5">
-            <strong style="color:var(--cream);font-size:12px">AI-powered insights</strong><br/>
-            Surgeon-governed predictive care
-          </div>
-          <div style="font-size:12px;color:rgba(247,243,237,.75);line-height:1.5">
-            <strong style="color:var(--cream);font-size:12px">Your health portal</strong><br/>
-            MRI, bloods, all your tests in one place
-          </div>
-          <div style="font-size:12px;color:rgba(247,243,237,.75);line-height:1.5">
-            <strong style="color:var(--cream);font-size:12px">12-week programme</strong><br/>
-            Virtual or face-to-face at Lanserhof
-          </div>
-        </div>
-        <div style="font-size:11px;color:rgba(247,243,237,.4);text-align:center;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)">
-          You are on the early access list. You will hear about every feature before anyone else.
         </div>
       </div>
 
@@ -2011,7 +1914,7 @@ function showResult(){
       </div>
 
     </div>
-    <p class="disc">This tool provides general insight into lifestyle factors related to knee health. It does not diagnose or predict medical conditions. The OrthoLongevity™ face-to-face and digital programmes are designed for adults aged 18 and over. For medical advice, please consult a qualified healthcare professional. OrthoLongevity™ · kneeage.com</p>
+    <p class="disc">This tool provides general insight into lifestyle factors related to knee health. It does not diagnose or predict medical conditions. This test is designed for adults aged 18 and over. For medical advice, please consult a qualified healthcare professional. OrthoLongevity™ · kneeage.com</p>
   `;
   // ── Email gate ──────────────────────────────────────────────────────────
   // The card is fully built but deliberately NOT inserted into the document.
@@ -2171,43 +2074,6 @@ function submitResultEmail(){
 
   if(window.kaTrack) kaTrack('report_unlocked',{});
   revealReport();   // same page, no redirect, no reload, no new tab
-}
-
-// ── Early access — always inline, never a new tab ────────────────────────────
-function joinEarlyAccess(){
-  var slot = document.getElementById('eaSlot'); if(!slot) return;
-  if(userEmail){
-    // Already given at the gate — do not ask twice. Acknowledge and re-tag.
-    try { var P=window.__kaPendingReport||{}; sendToKit(userEmail, P.kneeAge, P.score, P.age, P.sex, true, true); } catch(e){}
-    if(window.kaTrack) kaTrack('early_access_join',{ point:'already-known' });
-    slot.innerHTML='<div style="background:rgba(29,158,117,.12);border:1px solid rgba(29,158,117,.3);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--cream);line-height:1.5">&#10003; You are on the early access list as <strong>'+userEmail.replace(/</g,'&lt;')+'</strong>. Nothing else to do.</div>';
-    return;
-  }
-  if(document.getElementById('eaEmail')) { document.getElementById('eaEmail').focus(); return; }
-  slot.innerHTML=
-    '<input type="email" id="eaEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" onkeydown="if(event.key===\'Enter\')submitEarlyAccess()" style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:13px 15px;font-size:15px;color:var(--cream);font-family:var(--fb);outline:none;margin-bottom:8px"/>'
-    +'<div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5">We will add you to Dr Arj\'s OrthoLongevity newsletter. Unsubscribe any time.</div>'
-    +'<button id="eaBtn" onclick="submitEarlyAccess()" style="width:100%;background:var(--teal);color:var(--w);border:none;border-radius:100px;padding:13px;font-family:var(--fb);font-size:15px;font-weight:500;cursor:pointer">Add me to the list &rarr;</button>';
-  setTimeout(function(){ var i=document.getElementById('eaEmail'); if(i) i.focus(); },100);
-}
-
-function submitEarlyAccess(){
-  var inp=document.getElementById('eaEmail'); if(!inp) return;
-  var val=(inp.value||'').trim();
-  if(!val || val.indexOf('@')<1 || val.indexOf('.')<0){
-    inp.style.borderColor='rgba(224,85,85,.6)'; inp.value=''; inp.placeholder='Please enter a valid email'; return;
-  }
-  var btn=document.getElementById('eaBtn'); if(btn){ btn.disabled=true; btn.textContent='Adding…'; }
-  userEmail = val;
-  var P = window.__kaPendingReport || {};
-  try { sendToKit(val, P.kneeAge, P.score, P.age, P.sex, true, true); } catch(e){}
-  try {
-    fetch('/api/unlock',{ method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ result_id: window.__kaResultId||'', email: val, check: window.__kaCheck||null }) }).catch(function(){});
-  } catch(e){}
-  if(window.kaTrack) kaTrack('early_access_join',{ point:'inline' });
-  var slot=document.getElementById('eaSlot');
-  if(slot) slot.innerHTML='<div style="background:rgba(29,158,117,.12);border:1px solid rgba(29,158,117,.3);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--cream);line-height:1.5">&#10003; You are on the early access list. You will hear about every feature before anyone else.</div>';
 }
 
 function kaShare(m){ if(window.kaTrack) kaTrack('share_click',{ method:m }); }
