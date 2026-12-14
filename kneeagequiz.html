@@ -796,12 +796,11 @@ const ACTS={
   bio:{title:'Improve your biological input',sub:'Sleep, nutrition, and weight influence how much inflammation your joints deal with every day. Getting these right is the foundation everything else builds on.',d:'bio'},
   move:{title:'Move more, sit less',sub:'Regular movement keeps the fluid in your cartilage circulating. Break up sitting every 45 minutes — even a short walk or ten squats makes a difference.',d:'move'},
   strength:{title:'Build strength — this is the biggest lever',sub:'Strong muscles protect your knees more than any supplement or injection. Two sessions per week of progressive resistance training changes your joint trajectory.',d:'strength'},
-  injury:{title:'Previous injury or pain above 4 — get an assessment',sub:'Significant injury history or ongoing pain is worth a one-off clinical assessment before starting a new loading programme.',d:'injury'},
   genetic:{title:'Family history — start earlier, not differently',sub:'If joint problems run in your family, the same steps protect your joints — just with more urgency. Start now rather than waiting for symptoms.',d:'genetic'},
 };
 function getTopActions(domains,pain){
   return Object.entries(domains)
-    .filter(([k,v])=>!(k==='injury'&&pain<4&&v>60))
+    .filter(([k])=>k!=='injury')
     .sort((a,b)=>a[1]-b[1]).slice(0,3)
     .map(([k])=>ACTS[k]);
 }
