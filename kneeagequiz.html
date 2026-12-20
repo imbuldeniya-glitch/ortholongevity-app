@@ -1037,7 +1037,7 @@ function krBuild(P){
 
   // Keep your result: the email step, now on the results page itself
   var known=''; try{ known=(answers._email||userEmail||''); }catch(e){}
-  var keep=krCard('<h2 class="kr-h2">Keep your Knee Age™ result</h2>'
+  var keepFull=krCard('<h2 class="kr-h2">Keep your Knee Age™ result</h2>'
     +'<p class="kr-body">Save today\'s result so you can compare it with your next check.</p>'
     +'<label class="kr-small" for="resultEmail">Email address</label>'
     +'<input class="kr-input" type="email" id="resultEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" value="'+known.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" onkeydown="if(event.key===\'Enter\')submitResultEmail()"/>'
@@ -1045,6 +1045,13 @@ function krBuild(P){
     +'<label class="kr-check"><input type="checkbox" id="interestHelp"/><span>Tell me about help for knee or hip pain</span></label>'
     +'<button type="button" class="kr-save" id="resultEmailBtn" onclick="submitResultEmail()">Save my result</button>'
     +'<p class="kr-small">We will email your result and one reminder in twelve weeks, and add you to Dr Arj\'s OrthoLongevity newsletter. Unsubscribe any time. We do not sell your information. <a href="/privacy" target="_blank" rel="noopener">Privacy notice</a></p>');
+  // Email already given at the step before the result: a short saved state,
+  // with the two optional boxes still there to tick or untick.
+  var gi=window.__kaInterests||{};
+  var keepSaved=krCard('<h2 class="kr-h2">Your Knee Age™ result is saved</h2>'
+    +'<label class="kr-check"><input type="checkbox" id="interestBook"'+(gi.book?' checked':'')+' onchange="saveInterests()"/><span>Tell me when Dr Arj\'s book One Hour Once a Week is out</span></label>'
+    +'<label class="kr-check"><input type="checkbox" id="interestHelp"'+(gi.help?' checked':'')+' onchange="saveInterests()"/><span>Tell me about help for knee or hip pain</span></label>');
+  var keep=window.__kaEmailSaved?keepSaved:keepFull;
 
   // The same for everyone, whatever the answers
   var safety=krCard('<h2 class="kr-h2">When a knee needs assessing by a qualified medical professional</h2>'
@@ -1948,13 +1955,13 @@ function showResult(){
   if (window.__kaRetestReply) {
     // Personal link. If the server knows the code, the earlier check comes back
     // re-marked with today's scoring and the page shows the two side by side.
-    // If not, this is an ordinary first result.
+    // If not, this is an ordinary first result and the email step comes first.
     window.__kaRetestReply.then(function(rt){
-      if(rt&&rt.known) window.__kaPendingReport.retest=rt;
-      revealReport();
+      if(rt&&rt.known){ window.__kaPendingReport.retest=rt; revealReport(); }
+      else showResultEmailGate();
     });
   } else {
-    revealReport();
+    showResultEmailGate();
   }
 }
 
@@ -1971,7 +1978,37 @@ function revealReport(){
   try { window.scrollTo(0, 0); } catch(e){}
 }
 
-// ── Keep your result: the email card on the results page ─────────────────────
+// ── Results email gate — one field, one button, nothing else ─────────────────
+function showResultEmailGate(){
+  if(window.kaTrack) kaTrack('result_gate_shown',{});
+  var known = '';
+  try { known = (answers._email || userEmail || ''); } catch(e){}
+  document.getElementById('app').innerHTML=`
+    <div style="padding-top:56px;animation:fu .4s ease both;max-width:400px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:26px">
+        <div style="font-family:var(--fd);font-size:clamp(25px,6.5vw,32px);font-weight:700;color:var(--cream);line-height:1.25;margin-bottom:10px">Your Knee Age is ready.</div>
+        <div style="font-size:15px;color:rgba(247,243,237,.65);line-height:1.6">Where shall I send it?</div>
+      </div>
+      <input type="email" id="resultEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" value="${known.replace(/"/g,'&quot;')}"
+        onkeydown="if(event.key==='Enter')submitResultEmail()"
+        style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:15px 16px;font-size:16px;color:var(--cream);font-family:var(--fb);outline:none;margin-bottom:10px"/>
+      <div style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:14px;line-height:1.5">We will email your result and one reminder in twelve weeks, and add you to Dr Arj's OrthoLongevity newsletter. Unsubscribe any time. We do not sell your information. <a href="/privacy" target="_blank" rel="noopener" style="color:var(--teal-l)">Privacy notice</a></div>
+      <div style="text-align:left;margin-bottom:16px">
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(247,243,237,.75);line-height:1.6;margin-bottom:10px;cursor:pointer">
+          <input type="checkbox" id="interestBook" style="flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--teal)"/>
+          <span>Tell me when Dr Arj's book One Hour Once a Week is out</span>
+        </label>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(247,243,237,.75);line-height:1.6;cursor:pointer">
+          <input type="checkbox" id="interestHelp" style="flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--teal)"/>
+          <span>Tell me about help for knee or hip pain</span>
+        </label>
+      </div>
+      <button id="resultEmailBtn" onclick="submitResultEmail()" style="width:100%;background:var(--gold);color:#173d2c;border:none;border-radius:100px;padding:16px;font-family:var(--fb);font-size:16px;font-weight:600;cursor:pointer">Show me my Knee Age &rarr;</button>
+    </div>`;
+  setTimeout(function(){ var i=document.getElementById('resultEmail'); if(i) i.focus(); },150);
+}
+
+// ── Email: the step before the result, or the card on the results page ──────
 let resultEmailSubmitted = false;
 function submitResultEmail(){
   var inp = document.getElementById('resultEmail'); if(!inp) return;
@@ -1983,6 +2020,7 @@ function submitResultEmail(){
   }
   if(resultEmailSubmitted) return;
   resultEmailSubmitted = true;
+  var onPage = document.body.classList.contains('kr-on');   // card on the results page
   var btn=document.getElementById('resultEmailBtn');
   if(btn){ btn.disabled=true; btn.textContent='Sending…'; }
 
@@ -1990,15 +2028,16 @@ function submitResultEmail(){
   // Two optional boxes, both unticked unless the person ticks them.
   var ib=document.getElementById('interestBook'), ih=document.getElementById('interestHelp');
   var interests={ book: !!(ib&&ib.checked), help: !!(ih&&ih.checked) };
+  window.__kaInterests = interests;
   userEmail = val;
-  if(window.kaTrack) kaTrack('email_captured',{ point:'result-card' });
+  if(window.kaTrack) kaTrack('email_captured',{ point: onPage ? 'result-card' : 'result-gate' });
 
   // Kit: subscriber + custom fields + tags. unlocked=true, the result email follows.
   try { sendToKit(val, P.isTeen ? null : P.kneeAge, P.score, P.age, P.sex, true); } catch(e){}
   // Backfill the email onto the anonymous quiz row written when the quiz finished.
   var done=function(){
+    if(!onPage) return;
     inp.style.borderColor=''; inp.disabled=true;
-    if(ib) ib.disabled=true; if(ih) ih.disabled=true;
     if(btn) btn.textContent='Saved';
   };
   try {
@@ -2011,6 +2050,34 @@ function submitResultEmail(){
     var seen=JSON.parse(localStorage.getItem('kneeage_completed_emails')||'[]');
     if(seen.indexOf(val.toLowerCase())<0){ seen.push(val.toLowerCase()); localStorage.setItem('kneeage_completed_emails',JSON.stringify(seen)); }
   } catch(e){}
+
+  window.__kaEmailSaved = true;
+  if(onPage){
+    // From here the two boxes save themselves when ticked or unticked.
+    if(ib) ib.onchange=saveInterests; if(ih) ih.onchange=saveInterests;
+  } else {
+    if(window.kaTrack) kaTrack('report_unlocked',{});
+    revealReport();   // same page, no redirect, no reload, no new tab
+  }
+}
+
+// The two optional boxes on the results page, after the email has been saved.
+// Sends both boxes as they stand, to the same place as the email step.
+let interestTimer = null;
+function saveInterests(){
+  if(!userEmail) return;
+  var ib=document.getElementById('interestBook'), ih=document.getElementById('interestHelp');
+  var interests={ book: !!(ib&&ib.checked), help: !!(ih&&ih.checked) };
+  window.__kaInterests = interests;
+  clearTimeout(interestTimer);
+  interestTimer = setTimeout(function(){
+    try {
+      fetch('/api/unlock',{
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ result_id: window.__kaResultId||'', email: userEmail, check: window.__kaCheck||null, interests: interests })
+      }).catch(function(){});
+    } catch(e){}
+  }, 1500);
 }
 
 function kaShare(m){ if(window.kaTrack) kaTrack('share_click',{ method:m }); }
