@@ -184,6 +184,13 @@ body.kr-on{background:#0f2a22}
 .kr-tlist a{display:flex;align-items:center;min-height:44px;font-size:16px;line-height:22px;font-weight:600}
 .kr-book{display:flex;align-items:center;justify-content:center;height:50px;border-radius:12px;border:1.5px solid #5dcaa5;font-size:16px;font-weight:700;text-decoration:none}
 .kr-foot{display:flex;flex-direction:column;gap:10px}
+.kr-sv{display:flex;flex-direction:column;gap:12px}
+.kr-svopts{display:flex;flex-wrap:wrap;gap:8px}
+.kr-svpill{min-height:44px;padding:10px 16px;font-size:16px;line-height:22px;font-family:inherit;color:#eef3ee;border-color:rgba(255,255,255,.3);background:#0f2a22}
+.kr-svpill.sel{border-color:#5dcaa5;background:rgba(93,202,165,.15)}
+.kr-svnav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.kr-svlink{min-height:44px;padding:0;border:0;background:none;font-family:inherit;font-size:14px;line-height:20px;color:#a9bdb2;text-decoration:underline;cursor:pointer}
+#krSurveySlot:empty{display:none}
 
 /* RESULT */
 .res-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px 28px;animation:ci .4s ease both;text-align:center}
@@ -1067,7 +1074,7 @@ function krBuild(P){
   var body=pv
     ? hero+summary+breakdown+timeCard+explore+krTreatments()+keep+safety
     : hero+summary+keep+breakdown+nextCard+explore+krTreatments()+safety;
-  return '<div class="kr">'+header+body+footer+'</div>';
+  return '<div class="kr">'+header+body+'<div id="krSurveySlot"></div>'+footer+'</div>';
 }
 
 function showHook(){
@@ -1976,7 +1983,10 @@ function revealReport(){
   app.innerHTML = krBuild(P);
   if(window.kaTrack) kaTrack('result_shown',{});
   try { window.scrollTo(0, 0); } catch(e){}
+  // The five optional questions sit after the result.
+  if(!P.isTeen) renderOptionalSurvey();
 }
+
 
 // ── Results email gate — one field, one button, nothing else ─────────────────
 function showResultEmailGate(){
@@ -2407,19 +2417,19 @@ const GATE_STEPS=[
 ];
 let gateIdx=0, surveySent=false;
 
-// Mounts the optional block at the foot of the revealed report.
+// Mounts the optional block after the result, above the small print.
 function renderOptionalSurvey(){
-  var card=(window.__kaPendingReport||{}).card; if(!card) return;
+  var slot=document.getElementById('krSurveySlot'); if(!slot) return;
   if(document.getElementById('surveyWrap')) return;
-  var wrap=document.createElement('div');
+  var wrap=document.createElement('section');
   wrap.id='surveyWrap';
-  wrap.style.cssText='background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 18px;margin:20px 0';
+  wrap.className='kr-card';
   wrap.innerHTML=
-     '<div style="font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Optional</div>'
-    +'<div style="font-family:var(--fd);font-size:17px;font-weight:700;color:var(--cream);margin-bottom:4px">Help me build this properly</div>'
-    +'<div style="font-size:13px;color:rgba(247,243,237,.6);line-height:1.6;margin-bottom:14px">Five quick taps. Your report is already yours either way &mdash; skip any of these.</div>'
-    +'<div id="gateBody"></div>';
-  card.appendChild(wrap);
+     '<p class="kr-eyebrow">Optional</p>'
+    +'<h2 class="kr-h2">Help me build this properly</h2>'
+    +'<p class="kr-body">Five quick taps. Your report is already yours either way &mdash; skip any of these.</p>'
+    +'<div id="gateBody" class="kr-sv"></div>';
+  slot.appendChild(wrap);
   renderGateStep(0);
 }
 
@@ -2430,15 +2440,15 @@ function renderGateStep(i){
   if(i>=GATE_STEPS.length){ finishSurvey(true); return; }
   const st=GATE_STEPS[i];
   body.innerHTML=
-    '<div style="font-size:11px;color:var(--muted);margin-bottom:8px">'+(i+1)+' of '+GATE_STEPS.length+'</div>'
-    +'<div style="font-size:13px;font-weight:500;color:rgba(247,243,237,.85);margin-bottom:10px;line-height:1.5">'+st.q+'</div>'
-    +'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">'
-    +st.opts.map(o=>'<button class="supp-pill" style="font-size:12px;padding:8px 14px" onclick="gateSel(this)">'+o+'</button>').join('')
+    '<p class="kr-small">'+(i+1)+' of '+GATE_STEPS.length+'</p>'
+    +'<p class="kr-body">'+st.q+'</p>'
+    +'<div class="kr-svopts">'
+    +st.opts.map(o=>'<button type="button" class="supp-pill kr-svpill" onclick="gateSel(this)">'+o+'</button>').join('')
     +'</div>'
-    +'<div style="display:flex;gap:14px;align-items:center">'
-    +(i>0?'<span style="font-size:11px;color:var(--muted);cursor:pointer;text-decoration:underline" onclick="renderGateStep('+(i-1)+')">&larr; Back</span>':'')
-    +'<span style="font-size:11px;color:var(--muted);cursor:pointer;text-decoration:underline" onclick="renderGateStep('+(i+1)+')">Skip this</span>'
-    +'<span style="font-size:11px;color:var(--muted);cursor:pointer;text-decoration:underline" onclick="finishSurvey(false)">No thanks</span>'
+    +'<div class="kr-svnav">'
+    +(i>0?'<button type="button" class="kr-svlink" onclick="renderGateStep('+(i-1)+')">&larr; Back</button>':'')
+    +'<button type="button" class="kr-svlink" onclick="renderGateStep('+(i+1)+')">Skip this</button>'
+    +'<button type="button" class="kr-svlink" onclick="finishSurvey(false)">No thanks</button>'
     +'</div>';
   const prev=gateData[st.field];
   if(prev){body.querySelectorAll('.supp-pill').forEach(b=>{if(b.textContent.trim()===prev)b.classList.add('sel');});}
@@ -2478,8 +2488,8 @@ function finishSurvey(completed){
   }
   if(body){
     body.innerHTML = answered>0
-      ? '<div style="font-size:13px;color:var(--cream);line-height:1.6">&#10003; Thank you &mdash; that genuinely helps.</div>'
-      : '<div style="font-size:13px;color:var(--muted);line-height:1.6">No problem.</div>';
+      ? '<p class="kr-body">&#10003; Thank you &mdash; that genuinely helps.</p>'
+      : '<p class="kr-small">No problem.</p>';
   }
   if(window.kaTrack) kaTrack('supp_finished',{ answered:answered, completed:!!completed });
 }
