@@ -46,7 +46,7 @@
 <meta name="twitter:image" content="https://www.kneeage.com/og-image.jpg"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2d1e'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='%235dcaa5'%3EK%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <script type="module" src="/hero-core.js"></script>
 <style>
 :root{
@@ -129,6 +129,68 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 .nxt-btn{background:var(--teal);color:var(--w);border:none;border-radius:100px;padding:13px 28px;font-family:var(--fb);font-size:15px;font-weight:500;cursor:pointer;transition:background .2s,transform .15s;opacity:.35;pointer-events:none;margin-left:auto}
 .nxt-btn.on{opacity:1;pointer-events:all}
 .nxt-btn.on:hover{background:#159060;transform:translateY(-1px)}
+
+/* RESULTS PAGE (redesign, December 2026) */
+body.kr-on{background:#0f2a22}
+.kr{max-width:430px;margin:0 auto;padding:12px 4px 32px;display:flex;flex-direction:column;gap:22px;color:#eef3ee;font-family:var(--fb);text-align:left;animation:ci .4s ease both}
+.kr a{color:#5dcaa5}.kr a:hover{color:#8fe0c4}
+.kr-head{display:flex;flex-direction:column;gap:4px}
+.kr-title{font-size:22px;line-height:28px;font-weight:700;color:#eef3ee}
+.kr-small{font-size:14px;line-height:20px;color:#a9bdb2}
+.kr-body{font-size:16px;line-height:24px;color:#eef3ee}
+.kr-c{text-align:center}
+.kr-eyebrow{font-size:12px;line-height:16px;letter-spacing:.12em;font-weight:600;color:#a9bdb2;text-transform:uppercase}
+.kr-h2{font-family:var(--fb);font-size:18px;line-height:25px;font-weight:600;color:#eef3ee}
+.kr-hero{display:flex;flex-direction:column;align-items:center;gap:14px}
+.kr-ring{position:relative;width:220px;height:220px}
+.kr-ring svg{position:absolute;inset:0}
+.kr-ringin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.kr-big{font-size:80px;line-height:84px;font-weight:700;color:#eef3ee}
+.kr-pill{padding:10px 18px;border-radius:999px;border:1px solid;font-size:16px;line-height:22px;font-weight:600;display:flex;align-items:center;gap:8px}
+.kr-card{background:#153629;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.kr-card.kr-gap18{gap:18px}
+.kr-card.kr-edge{border-color:rgba(93,202,165,.45)}
+.kr-axis{display:flex;justify-content:space-between;gap:12px}
+.kr-legend{display:flex;gap:18px;align-items:center}
+.kr-legend div{display:flex;gap:6px;align-items:center}
+.kr-lgdot{width:10px;height:10px;border-radius:50%;border:2px solid #eef3ee}
+.kr-lgbar{width:16px;height:10px;border-radius:5px;background:#a9bdb2}
+.kr-row{display:flex;gap:12px;align-items:center}
+.kr-ic{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(93,202,165,.12);display:flex;align-items:center;justify-content:center}
+.kr-rmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.kr-rtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.kr-rname{font-size:16px;line-height:22px;color:#eef3ee}
+.kr-rval{font-size:16px;line-height:22px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kr-was{font-weight:400;color:#a9bdb2}
+.kr-track{position:relative;height:14px}
+.kr-base{position:absolute;top:6px;left:0;right:0;height:2px;background:rgba(255,255,255,.09)}
+.kr-zero{position:absolute;top:-3px;left:calc(50% - 1px);width:2px;height:20px;background:#a9bdb2}
+.kr-bl,.kr-br{position:absolute;top:2px;height:10px;animation:krgrow .8s ease-out both}
+.kr-bl{right:50%;border-radius:5px 0 0 5px;background:linear-gradient(270deg,#1d9e75,#5dcaa5);transform-origin:right center}
+.kr-br{left:50%;border-radius:0 5px 5px 0;background:linear-gradient(90deg,#c9a84c,#c0703a);transform-origin:left center}
+.kr-dot{position:absolute;top:0;width:10px;height:10px;box-sizing:content-box;border-radius:50%;border:2px solid #eef3ee;background:#153629}
+@keyframes krgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.kr-bl,.kr-br,.kr{animation:none}}
+.kr-chart{width:100%;height:auto;font-family:var(--fb)}
+.kr-link{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:600}
+.kr-input{box-sizing:border-box;width:100%;height:50px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:#0f2a22;color:#eef3ee;font-size:16px;font-family:inherit;outline:none}
+.kr-input:focus{border-color:#5dcaa5}
+.kr-check{display:flex;gap:12px;align-items:flex-start;min-height:44px;font-size:16px;line-height:24px;color:#eef3ee;cursor:pointer}
+.kr-check input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#c9a84c}
+.kr-save{height:50px;border:0;border-radius:12px;background:#c9a84c;color:#0f2a22;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.kr-save:disabled{opacity:.75;cursor:default}
+.kr-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:24px;color:#eef3ee}
+.kr-tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.kr-tlist a{display:flex;align-items:center;min-height:44px;font-size:16px;line-height:22px;font-weight:600}
+.kr-book{display:flex;align-items:center;justify-content:center;height:50px;border-radius:12px;border:1.5px solid #5dcaa5;font-size:16px;font-weight:700;text-decoration:none}
+.kr-foot{display:flex;flex-direction:column;gap:10px}
+.kr-sv{display:flex;flex-direction:column;gap:12px}
+.kr-svopts{display:flex;flex-wrap:wrap;gap:8px}
+.kr-svpill{min-height:44px;padding:10px 16px;font-size:16px;line-height:22px;font-family:inherit;color:#eef3ee;border-color:rgba(255,255,255,.3);background:#0f2a22}
+.kr-svpill.sel{border-color:#5dcaa5;background:rgba(93,202,165,.15)}
+.kr-svnav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.kr-svlink{min-height:44px;padding:0;border:0;background:none;font-family:inherit;font-size:14px;line-height:20px;color:#a9bdb2;text-decoration:underline;cursor:pointer}
+#krSurveySlot:empty{display:none}
 
 /* RESULT */
 .res-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px 28px;animation:ci .4s ease both;text-align:center}
@@ -803,49 +865,217 @@ function getTopActions(domains,pain){
 // ── Render ────────────────────────────────────────────────────────────────────
 function dInfo(k){return DRIVERS.find(d=>d.key===k);}
 
-// ── PRIME breakdown (results) ───────────────────────────────────────────────
-// Centre-zero diverging PRIME bars, driven by each patient's REAL per-domain years.
-// Same renderer serves the healthy and escalation states (greens vs ambers emerge
-// from the data, never a forced direction).
-function buildPrimeBreakdown(R){
-  var CONSULT='https://www.ortholongevity.co.uk/book-an-appointment/';
-  var model=computePrimeYears(R.domains,R.age,R.menoAgeMod,R.isTeen);
-  model.domains=R.domains; model.age=R.age; model.menoAgeMod=R.menoAgeMod;
-  var HALF=8;                                   // years half-scale (covers Power +7.9)
-  var MINUS='−';                           // true minus glyph
-  var DESC={
-    strength:'Strength and force capacity',
-    genetic:'Family history and inherited risk',
-    injury:'Injury and load history',
-    move:'Range, mechanics, posture and function',
-    bio:'Hormones, metabolism and inflammation'
-  };
-  function bar(k){
-    var y=model.disp[k], meta=PRIME_META[k];
-    var pct=(Math.min(Math.abs(y),HALF)/HALF)*100;              // % of one half-track
-    var capped=Math.abs(y)>HALF+1e-9;                           // exceeds scale -> cap marker
-    var label=(y>0?'+':(y<0?MINUS:'±'))+Math.abs(y).toFixed(1);
-    var col=y>0?'#c0703a':(y<0?'#1d9e75':'var(--muted)');
-    var neg=y<0?'<div class="pby-fill" style="width:'+pct+'%;background:linear-gradient(90deg,#5dcaa5,#1d9e75)">'+(capped?'<span class="pby-cap pby-cap-l">‹</span>':'')+'</div>':'';
-    var pos=y>0?'<div class="pby-fill" style="width:'+pct+'%;background:linear-gradient(90deg,#c9a84c,#c0703a)">'+(capped?'<span class="pby-cap pby-cap-r">›</span>':'')+'</div>':'';
-    return '<div class="pby-row">'
-      +'<div class="pby-meta"><span class="pby-letter" aria-hidden="true">'+meta.letter+'</span><span class="pby-name">'+meta.name+'</span>'
-      +'<span class="pby-val" style="color:'+col+'">'+label+' <span class="pby-unit">yrs</span></span></div>'
-      +'<div class="pby-track"><div class="pby-half pby-half-neg">'+neg+'</div><span class="pby-zero"></span><div class="pby-half pby-half-pos">'+pos+'</div></div>'
-      +'<div class="pby-desc">'+DESC[k]+'</div></div>';
+// ── Results page (redesign, December 2026) ───────────────────────────────────
+// One Knee Age number, the five areas in years on a bar with zero in the middle,
+// and on a second check the earlier check beside this one. The years come
+// straight from computePrimeYears(); nothing here changes the scoring.
+var KR_AREA={
+  strength:{name:'Muscle strength',icon:'<path d="M7 12h10"/><rect x="4" y="7" width="3" height="10" rx="1"/><rect x="17" y="7" width="3" height="10" rx="1"/><path d="M2 10v4M22 10v4"/>'},
+  genetic:{name:'Family and joint type',icon:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.7 4.5 5.8"/>'},
+  injury:{name:'Injury and pain',icon:'<rect x="2" y="8.5" width="20" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M10.6 10.6l2.8 2.8M13.4 10.6l-2.8 2.8"/>'},
+  move:{name:'Movement',icon:'<circle cx="13" cy="4.5" r="2"/><path d="M12.5 8.5 10.5 14l3 2.5V21"/><path d="M11.5 10.5 8 12.5"/><path d="M12.8 10.2l2.7 2.3 2.5-.5"/><path d="M10.5 14l-1 3L7 20.5"/>'},
+  bio:{name:'Sleep, nutrition and hormones',icon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'}
+};
+// General reading for each area. Every area points at the one article in
+// /articles that is about the five areas; none of the others fits an area.
+var KR_READ={href:'/articles/what-is-your-knee-age.html',label:'Read: What is your Knee Age?'};
+var KR_GREEN='#5dcaa5', KR_AMBER='#e3a25f', KR_GREY='#a9bdb2';
+var KR_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function krDate(d,short){ var m=KR_MONTHS[d.getMonth()]; return d.getDate()+' '+(short?m.slice(0,3):m)+' '+d.getFullYear(); }
+function krLower(k){ var n=KR_AREA[k].name; return n.charAt(0).toLowerCase()+n.slice(1); }
+function krNum(y){ if(!y) return '0'; return (y>0?'+':'−')+String(Math.round(Math.abs(y)*10)/10); }
+function krCol(y){ return y>0?KR_AMBER:(y<0?KR_GREEN:KR_GREY); }
+function krVerb(k,v){ return k==='bio'?v:v+'s'; }
+function krYears(n){ return n+' year'+(n===1?'':'s'); }
+function krScoringVersion(){
+  return 'N'+NEUTRAL+'-K'+K+'-P'+Math.round(PRIME_W.strength*100)+'-R'+Math.round(PRIME_W.genetic*100)
+    +'-I'+Math.round(PRIME_W.injury*100)+'-M'+Math.round(PRIME_W.move*100)+'-E'+Math.round(PRIME_W.bio*100);
+}
+// The earlier check, as the server re-marked it with today's scoring. Null on a
+// first check, or when the earlier check could not be re-marked.
+function krPrevious(P){
+  var pv=P.retest&&P.retest.previous;
+  if(!pv||typeof pv.knee_age!=='number'||!/^\d{4}-\d{2}-\d{2}$/.test(pv.date||'')) return null;
+  var parts=pv.date.split('-'), d=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
+  var out={kneeAge:pv.knee_age,dateLong:krDate(d,false),dateShort:krDate(d,true),beforeChange:!!pv.before_change,disp:null};
+  try{
+    var a=pv.areas, ok=a&&a.domains&&typeof a.age==='number';
+    if(ok) PRIME_ORDER.forEach(function(k){ if(typeof a.domains[k]!=='number') ok=false; });
+    if(ok) out.disp=computePrimeYears(a.domains,a.age,Number(a.meno)||0,false).disp;
+  }catch(e){ out.disp=null; }
+  return out;
+}
+function krMost(disp,sign,keys){
+  var best=null;
+  (keys||PRIME_ORDER).forEach(function(k){ var v=disp[k]*sign; if(v>0&&(best===null||v>disp[best]*sign)) best=k; });
+  return best;
+}
+function krChanged(disp,prevDisp){
+  if(!prevDisp) return null;
+  var best=null, bd=0;
+  PRIME_ORDER.forEach(function(k){ var d=Math.abs(Math.round((disp[k]-prevDisp[k])*10)/10); if(d>bd){ bd=d; best=k; } });
+  return best;
+}
+// Treatments explained: the same card, words and six links for every person on
+// every result. It never reads the answers. Plain links, nothing wrapped.
+var KR_TREATMENTS=[
+  ['PRP knee injections','https://www.ortholongevity.co.uk/knee/prp-knee-injections/'],
+  ['Arthrosamid knee injection','https://www.ortholongevity.co.uk/knee/arthrosamid-knee-injection/'],
+  ['Hyaluronic acid knee injection','https://www.ortholongevity.co.uk/knee/hyaluronic-acid-knee-injection/'],
+  ['Knee injections compared','https://www.ortholongevity.co.uk/knee/knee-injections/'],
+  ['Knee replacement cost','https://www.ortholongevity.co.uk/knee/knee-replacement-cost/'],
+  ['Meniscus tear treatment','https://www.ortholongevity.co.uk/knee/meniscus-tear-treatment/']
+];
+function krTreatments(){
+  return krCard('<h2 class="kr-h2">Treatments explained</h2>'
+    +'<p class="kr-small">General information from Dr Arj\'s practice website. The same for everyone.</p>'
+    +'<ul class="kr-tlist">'+KR_TREATMENTS.map(function(t){ return '<li><a href="'+t[1]+'" target="_blank" rel="noopener">'+t[0]+'</a></li>'; }).join('')+'</ul>');
+}
+function krCard(inner,extra){ return '<section class="kr-card'+(extra?' '+extra:'')+'">'+inner+'</section>'; }
+
+function krRow(k,y,prevY,half){
+  var w=(Math.min(Math.abs(y),half)/half*50).toFixed(1);
+  var bar=y<0?'<div class="kr-bl" style="width:'+w+'%"></div>':(y>0?'<div class="kr-br" style="width:'+w+'%"></div>':'');
+  var was='', dot='';
+  if(prevY!==null){
+    var pos=50+Math.max(-half,Math.min(half,prevY))/half*50;
+    was='<span class="kr-was"> was '+krNum(prevY)+'</span>';
+    dot='<div class="kr-dot" style="left:calc('+pos.toFixed(1)+'% - 7px)"></div>';
   }
-  var bars=PRIME_ORDER.map(bar).join('');
-  var opp=opportunityCopy(model);
-  var oppCard='<div class="pby-opp"><div class="pby-opp-h">Your biggest opportunity</div>'
-    +'<div class="pby-opp-body">'+opp.text+'</div></div>';
-  return '<div class="prime-breakdown" id="primeBreakdown">'
-    +'<div class="pb-h">What’s driving your score</div>'
-    +'<div class="pb-sub">Each domain’s effect on your Knee Age, in years. Green makes your knees younger, amber older.</div>'
-    +'<div class="pby-axis"><span>← younger</span><span>older →</span></div>'
-    + bars
-    + oppCard
-    + '<div class="pb-consult">Want a clinician to interpret your PRIME profile? <a href="'+CONSULT+'" target="_blank" rel="noopener">Book a consultation →</a></div>'
-    + '</div>';
+  return '<div class="kr-row">'
+    +'<div class="kr-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8fe0c4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+KR_AREA[k].icon+'</svg></div>'
+    +'<div class="kr-rmain"><div class="kr-rtop"><p class="kr-rname">'+KR_AREA[k].name+'</p>'
+    +'<p class="kr-rval" style="color:'+krCol(y)+'">'+krNum(y)+was+'</p></div>'
+    +'<div class="kr-track"><div class="kr-base"></div>'+bar+'<div class="kr-zero"></div>'+dot+'</div></div></div>';
+}
+
+function krChart(prev,cur,real,prevShort,todayShort,col,aria){
+  var mx=Math.max(prev,cur,real), mn=Math.min(prev,cur,real), span=mx-mn, mid=(mx+mn)/2;
+  var sc=span?Math.min(14,57.6/span):0;
+  function Y(v){ return 70-(v-mid)*sc; }
+  var yP=Y(prev), yC=Y(cur), yR=Y(real), x1=70, x2=240;
+  var dx=x2-x1, dy=yC-yP, len=Math.sqrt(dx*dx+dy*dy), ux=dx/len, uy=dy/len;
+  var bx=x2-16*ux, by=yC-16*uy, f=function(n){ return n.toFixed(1); };
+  var head=f(x2)+','+f(yC)+' '+f(bx-8*uy)+','+f(by+8*ux)+' '+f(bx+8*uy)+','+f(by-8*ux);
+  // Labels move out of each other's way when the earlier point sits near the real-age line.
+  var realBelow=yP<=yR&&yR-yP<26, prevBelow=yP>yR&&yP-yR<32;
+  return '<svg class="kr-chart" viewBox="0 0 310 156" role="img" aria-label="'+aria+'">'
+    +'<line x1="20" y1="'+f(yR)+'" x2="290" y2="'+f(yR)+'" stroke="#a9bdb2" stroke-width="2" stroke-dasharray="4 5"/>'
+    +'<text x="20" y="'+f(realBelow?yR+18:yR-8)+'" font-size="13" fill="#a9bdb2">Real age '+real+'</text>'
+    +'<path d="M'+x1+' '+f(yP)+' L'+f(bx)+' '+f(by)+'" fill="none" stroke="'+col+'" stroke-width="3.5" stroke-linecap="round"/>'
+    +'<polygon points="'+head+'" fill="'+col+'"/>'
+    +'<circle cx="'+x1+'" cy="'+f(yP)+'" r="6" fill="#153629" stroke="'+col+'" stroke-width="3"/>'
+    +'<text x="'+x1+'" y="'+f(prevBelow?yP+24:yP-14)+'" font-size="15" fill="#eef3ee" text-anchor="middle" stroke="#153629" stroke-width="4" paint-order="stroke">'+prev+'</text>'
+    +'<text x="256" y="'+f(yC+6)+'" font-size="18" font-weight="700" fill="'+col+'" stroke="#153629" stroke-width="5" paint-order="stroke">'+cur+'</text>'
+    +'<text x="'+x1+'" y="150" font-size="13" fill="#a9bdb2" text-anchor="middle">'+prevShort+'</text>'
+    +'<text x="'+x2+'" y="150" font-size="13" fill="#a9bdb2" text-anchor="middle">'+todayShort+'</text>'
+    +'</svg>';
+}
+
+function krBuild(P){
+  var model=computePrimeYears(P.domains,P.age,P.menoAgeMod,false), disp=model.disp;
+  var now=new Date(), today=krDate(now,false);
+  var nextTxt=krDate(new Date(now.getFullYear(),now.getMonth(),now.getDate()+84),false);
+  var gap=P.kneeAge-P.age, pv=krPrevious(P), prevDisp=pv?pv.disp:null;
+  var ch=pv?P.kneeAge-pv.kneeAge:0;
+  var low=krMost(disp,-1), high=krMost(disp,1), changed=krChanged(disp,prevDisp);
+  var useLow=!!low&&(gap<0||!high||(gap===0&&Math.abs(disp[low])>Math.abs(disp[high])));
+
+  // Headline pill
+  var pillCol, pillTxt, arrow='';
+  if(pv){
+    pillCol=ch<0?KR_GREEN:(ch>0?KR_AMBER:KR_GREY);
+    if(ch!==0) arrow='<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="'+pillCol+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="'+(ch<0?'M12 5v14M6 13l6 6 6-6':'M12 19V5M6 11l6-6 6 6')+'"/></svg>';
+    pillTxt=(ch<0?'Down '+(-ch):(ch>0?'Up '+ch:'No change'))+' since '+pv.dateLong;
+  } else {
+    pillCol=gap<0?KR_GREEN:(gap>0?KR_AMBER:KR_GREY);
+    pillTxt=gap<0?krYears(-gap)+' below your real age of '+P.age:(gap>0?krYears(gap)+' above your real age of '+P.age:'The same as your real age of '+P.age);
+  }
+  var older=P.kneeAge>P.age;
+  var hero='<section class="kr-hero"><div class="kr-ring">'
+    +'<svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="krg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+(older?'#c9a84c':'#2bb3a3')+'"/><stop offset="1" stop-color="'+(older?'#c0703a':'#c9a84c')+'"/></linearGradient></defs><circle cx="110" cy="110" r="96" fill="none" stroke="url(#krg)" stroke-width="8"/></svg>'
+    +'<div class="kr-ringin"><p class="kr-eyebrow">Knee Age</p><p class="kr-big">'+P.kneeAge+'</p><p class="kr-small">Real age '+P.age+'</p></div></div>'
+    +'<p class="kr-pill" style="border-color:'+pillCol+';color:'+pillCol+'">'+arrow+'<span>'+pillTxt+'</span></p>'
+    +'<p class="kr-small kr-c">An estimate based on your answers, not a measurement of joint damage.</p></section>';
+
+  // One line under the headline
+  var line='';
+  if(pv){
+    var chLine=changed?'Your answers about '+krLower(changed)+' changed the most.':'';
+    line=(ch>0?'Scores can move as your habits and circumstances change. ':'')+chLine;
+  } else if(useLow){
+    line=KR_AREA[low].name+' '+krVerb(low,'lower')+' your score the most.';
+  } else if(high){
+    line=(gap>0?'Some of what raises it can be changed. ':'')+KR_AREA[high].name+' '+krVerb(high,'raise')+' your score the most.';
+  }
+  var summary=line.trim()?'<section><p class="kr-body kr-c">'+line.trim()+'</p></section>':'';
+
+  // What makes up your score
+  var half=4;
+  PRIME_ORDER.forEach(function(k){ half=Math.max(half,Math.ceil(Math.abs(disp[k]))); if(prevDisp) half=Math.max(half,Math.ceil(Math.abs(prevDisp[k]))); });
+  var breakdown=krCard('<h2 class="kr-h2">What makes up your score</h2>'
+    +'<p class="kr-small">Each area lowers or raises your score, shown in years. The line in the middle is zero.</p>'
+    +'<div class="kr-axis"><p class="kr-small">Lowers your score</p><p class="kr-small">Raises your score</p></div>'
+    +(prevDisp?'<div class="kr-legend"><div><span class="kr-lgdot"></span><p class="kr-small">Last check</p></div><div><span class="kr-lgbar"></span><p class="kr-small">This check</p></div></div>':'')
+    +PRIME_ORDER.map(function(k){ return krRow(k,disp[k],prevDisp?prevDisp[k]:null,half); }).join(''),'kr-gap18');
+
+  // Twelve weeks on (first check) or the line over time (second check)
+  var nextCard='', timeCard='';
+  if(pv){
+    var col=ch<0?KR_GREEN:(ch>0?KR_AMBER:KR_GREY);
+    var aria='Knee Age was '+pv.kneeAge+' on '+pv.dateLong+' and is '+P.kneeAge+' on '+today+'. Real age '+P.age+'.';
+    timeCard=krCard('<h2 class="kr-h2">Your Knee Age over time</h2>'
+      +krChart(pv.kneeAge,P.kneeAge,P.age,pv.dateShort,krDate(now,true),col,aria)
+      +'<p class="kr-small">Knee Age was '+pv.kneeAge+' on '+pv.dateLong+' and is '+P.kneeAge+' today. Your next check is due around '+nextTxt+'.</p>'
+      +(pv.beforeChange?'<p class="kr-small">We changed how the score is worked out in July 2026. Your earlier result has been worked out again the same way, so the two can be compared fairly.</p>':''));
+  } else {
+    nextCard=krCard('<h2 class="kr-h2">See what changes in twelve weeks</h2>'
+      +'<p class="kr-body">Your next check is due around '+nextTxt+'. Save today\'s result to compare the two.</p>');
+  }
+
+  // Explore this area: general reading only, never a projected change
+  var ex=null, stillUp=krMost(disp,1,PRIME_MODIFIABLE);
+  if(pv&&ch>0&&changed) ex={eb:'Explore this area',k:changed,t:'Your answers about '+krLower(changed)+' changed the most since your last check.'};
+  else if(pv&&ch<0&&stillUp) ex={eb:'Explore this area',k:stillUp,t:'Of the areas you can change, '+krLower(stillUp)+' still '+krVerb(stillUp,'raise')+' your score the most.'};
+  else if(useLow) ex={eb:'Keep it going',k:low,t:KR_AREA[low].name+' '+krVerb(low,'lower')+' your score more than any other area.'};
+  else if(high) ex={eb:'Explore this area',k:high,t:KR_AREA[high].name+' '+krVerb(high,'raise')+' your score more than any other area.'};
+  var explore=ex?krCard('<p class="kr-eyebrow">'+ex.eb+'</p><h2 class="kr-h2">'+KR_AREA[ex.k].name+'</h2>'
+    +'<p class="kr-body">'+ex.t+(ex.k==='strength'?' Learn how strength training supports your knees as you age.':'')+'</p>'
+    +'<a class="kr-link" href="'+KR_READ.href+'" target="_blank" rel="noopener">'+KR_READ.label+'</a>','kr-edge'):'';
+
+  // Keep your result: the email step, now on the results page itself
+  var known=''; try{ known=(answers._email||userEmail||''); }catch(e){}
+  var keepFull=krCard('<h2 class="kr-h2">Keep your Knee Age™ result</h2>'
+    +'<p class="kr-body">Save today\'s result so you can compare it with your next check.</p>'
+    +'<label class="kr-small" for="resultEmail">Email address</label>'
+    +'<input class="kr-input" type="email" id="resultEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" value="'+known.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" onkeydown="if(event.key===\'Enter\')submitResultEmail()"/>'
+    +'<label class="kr-check"><input type="checkbox" id="interestBook"/><span>Tell me when Dr Arj\'s book One Hour Once a Week is out</span></label>'
+    +'<label class="kr-check"><input type="checkbox" id="interestHelp"/><span>Tell me about help for knee or hip pain</span></label>'
+    +'<button type="button" class="kr-save" id="resultEmailBtn" onclick="submitResultEmail()">Save my result</button>'
+    +'<p class="kr-small">We will email your result and one reminder in twelve weeks, and add you to Dr Arj\'s OrthoLongevity newsletter. Unsubscribe any time. We do not sell your information. <a href="/privacy" target="_blank" rel="noopener">Privacy notice</a></p>');
+  // Email already given at the step before the result: a short saved state,
+  // with the two optional boxes still there to tick or untick.
+  var gi=window.__kaInterests||{};
+  var keepSaved=krCard('<h2 class="kr-h2">Your Knee Age™ result is saved</h2>'
+    +'<label class="kr-check"><input type="checkbox" id="interestBook"'+(gi.book?' checked':'')+' onchange="saveInterests()"/><span>Tell me when Dr Arj\'s book One Hour Once a Week is out</span></label>'
+    +'<label class="kr-check"><input type="checkbox" id="interestHelp"'+(gi.help?' checked':'')+' onchange="saveInterests()"/><span>Tell me about help for knee or hip pain</span></label>');
+  var keep=window.__kaEmailSaved?keepSaved:keepFull;
+
+  // The same for everyone, whatever the answers
+  var safety=krCard('<h2 class="kr-h2">When a knee needs assessing by a qualified medical professional</h2>'
+    +'<p class="kr-body">This is the same for everyone. Stop self-managing and have your knee assessed if:</p>'
+    +'<ul class="kr-list"><li>It gives way or collapses underneath you.</li><li>It locks or catches so you cannot straighten it fully.</li><li>Pain wakes you at night, every night.</li><li>It becomes hot and swollen, with worsening pain and a fever. Contact your GP or NHS 111 the same day.</li></ul>'
+    +'<a class="kr-book" href="https://www.ortholongevity.co.uk" target="_blank" rel="noopener">Book an assessment</a>');
+
+  var header='<header class="kr-head"><p class="kr-title">Knee Age™</p><p class="kr-small">By OrthoLongevity™</p><p class="kr-small">Your results, '+today+'</p></header>';
+  var footer='<footer class="kr-foot"><p class="kr-small">Educational only, not a medical diagnosis. Built by Dr Arj Imbuldeniya, Consultant Orthopaedic Knee and Hip Surgeon.</p>'
+    +'<p class="kr-small">The Knee Age tool is most effective and useful if you aren\'t currently suffering from a knee injury.</p>'
+    +'<p class="kr-small">Scoring version 2. Page dated '+today+'.</p></footer>';
+
+  var body=pv
+    ? hero+summary+breakdown+timeCard+explore+krTreatments()+keep+safety
+    : hero+summary+keep+breakdown+nextCard+explore+krTreatments()+safety;
+  return '<div class="kr">'+header+body+'<div id="krSurveySlot"></div>'+footer+'</div>';
 }
 
 function showHook(){
@@ -1708,238 +1938,32 @@ function showResult(){
     domains: R_data.domains || {}
   });
   const R=calc(answers);
-  const {isTeen,age,kneeAge,jhs,diff,domains,menoAgeMod,familyRisk,painLevel,menoStatus,teenHorStatus,hypermobile}=R;
+  const {isTeen,age,kneeAge,jhs,domains,menoAgeMod}=R;
   // Update Kit subscriber with result data if email was captured
   if(answers._email){
     // Arrived with a known email (Kit incentive link). Record the result now so
-    // it is not lost if they abandon at the gate; unlocked=false until they pass it.
+    // it is not lost if they leave without saving; unlocked=false until they save.
     sendToKit(answers._email, isTeen ? null : kneeAge, isTeen ? jhs : Math.round(R.composite), age, R.sex, false);
   }
-  const status=getStatus(diff,isTeen,jhs,age);
-  // Projected potential — REAL recompute (item 6), lifting the top modifiable domain.
-  const _pyModel=isTeen?null:computePrimeYears(domains,age,menoAgeMod,isTeen);
-  const potentialText=isTeen?'':fmtYears(projectRange(domains,age,menoAgeMod,topModifiable(_pyModel.years)));
-  const actions=getTopActions(domains,painLevel);
-  // Info panels
-  const panels=[];
-  if(menoStatus&&menoStatus!=='pre'&&menoStatus!=='unsure'){const p=getMenoPanel(menoStatus);if(p)panels.push(p);}
-  if(hypermobile){const p=getHyperPanel(hypermobile);if(p)panels.push(p);}
-  const gp=getFamilyPanel(familyRisk);if(gp)panels.push(gp);
-
-  function dcol(v){return v>=70?'#27a96c':v>=50?'#e09a3a':'#e05555';}
-  function dtag(v){return v>=70?'<span class="driver-tag g">Strong</span>':v>=50?'<span class="driver-tag w">Needs work</span>':'<span class="driver-tag r">Priority</span>';}
-
-  // Share text
-  const shareText = isTeen
-    ? `My joint health score is ${jhs}/100 — how do your joints compare? Share yours → kneeage.com`
-    : diff<=-3
-      ? `I'm ${age}. I've got the knees of a ${kneeAge}-year-old. Test yours → kneeage.com`
-      : diff<=3
-        ? `I'm ${age}. My Knee Age is ${kneeAge}. Just found out — test yours → kneeage.com`
-        : `I'm ${age}. My Knee Age is ${kneeAge}. I'm fixing this → kneeage.com`
-
-  // Knee Age ring hero — rendered from the shared hero-core module (same source as /api/og).
-  let khHero = '';
-  if (!isTeen) {
-    if (window.KneeHero) {
-      const _s = window.KneeHero.heroState(kneeAge, age);
-      khHero = '<div class="res-eyebrow">Well done — you have found out your Knee Age</div>'
-        + '<div class="kh-hero"><div class="kh-ring">' + window.KneeHero.ringSvg(kneeAge, age)
-        + '<div class="kh-center"><div class="kh-num">' + kneeAge + '</div><div class="kh-lbl">Knee Age</div></div></div>'
-        + '<div class="kh-pill" style="color:' + _s.pill.color + ';border-color:' + _s.pill.color + '">' + _s.pill.text + '</div></div>';
-    } else {
-      khHero = '<div class="res-eyebrow">Well done — you have found out your Knee Age</div>'
-        + '<div class="res-age-big" style="color:' + status.heroColor + '">' + kneeAge + '</div>'
-        + '<div class="res-age-lbl">Knee Age</div>'
-        + '<div class="res-compare"><span class="res-compare-txt">You are</span><span class="res-compare-age">' + age + '</span></div>';
-    }
-  }
-
-  // Hero section
-  const heroHTML = isTeen ? `
-    <div class="res-eyebrow">Well done — you have found out your Joint Health Score</div>
-    <div class="res-age-big" style="color:${status.heroColor}">${jhs}<span style="font-size:40%;opacity:.7">/100</span></div>
-    <div class="res-age-lbl" style="margin-bottom:18px">Joint Health Score</div>
-    <div style="background:rgba(127,119,221,.08);border:1px solid rgba(127,119,221,.2);border-radius:12px;padding:14px 16px;margin-bottom:20px;text-align:left">
-      <div style="font-size:12px;font-weight:500;color:rgba(175,169,236,.9);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Why you see a score, not a Knee Age</div>
-      <div style="font-size:13px;color:rgba(247,243,237,.7);line-height:1.6">Because your joints are still developing, we show you a Joint Health Score rather than a Knee Age. Your score helps you understand where you stand today — and even a lower score is valuable information. Building good habits now protects your joints for life. Share this with friends and family and encourage them to find out their score too.</div>
-    </div>
-    <div style="background:rgba(127,119,221,.08);border:1px solid rgba(127,119,221,.2);border-radius:12px;padding:14px 16px;margin-bottom:20px;text-align:left">
-      <div style="font-size:13px;color:rgba(247,243,237,.85);line-height:1.7">${jhs >= 70
-        ? 'Outstanding. Your joints are in excellent shape for your age. The habits you have already built — staying active, sleeping well, looking after your body — are exactly what keeps joints healthy for life. Keep going. Most people don\u2019t find this out until something goes wrong. You are ahead of the curve.<div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(127,119,221,.15);font-size:13px;color:rgba(247,243,237,.6);line-height:1.7">Your joints are in better shape than most adults twice your age. That is actually wild. Find out if your friends can say the same — send them to <a href="https://kneeage.com" target="_blank" style="color:#5dcaa5;text-decoration:underline">kneeage.com</a>. It takes 60 seconds and the results might surprise them.</div>'
-        : jhs >= 40
-        ? 'Good foundations. Your score shows your joints are healthy but there are areas where small changes now will make a big difference later. At your age, joints respond quickly to improvement. Focus on strength, sleep, and movement — the three drivers that matter most. You have time on your side.<div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(127,119,221,.15);font-size:13px;color:rgba(247,243,237,.6);line-height:1.7">You have got good foundations — now imagine knowing exactly what to work on. Share <a href="https://kneeage.com" target="_blank" style="color:#5dcaa5;text-decoration:underline">kneeage.com</a> with your friends and find out how your scores compare. Most people your age have never thought about this. You already have.</div>'
-        : 'This is useful information — and that is exactly what it is. A lower score at your age is not a problem. It is an early signal, and early signals are the best kind to get. Your joints are still developing and respond well to change. Building strength, improving sleep, and moving more regularly can shift your score significantly. You are in exactly the right place to start.<br><br><span style="font-size:12px;color:rgba(247,243,237,.6)">This assessment is a wellness tool, not a medical check. If you have joint pain or concerns, speak to your GP or a healthcare professional.</span><div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(127,119,221,.15);font-size:13px;color:rgba(247,243,237,.6);line-height:1.7">Finding this out now is genuinely one of the best things you could have done for your future self. Share <a href="https://kneeage.com" target="_blank" style="color:#5dcaa5;text-decoration:underline">kneeage.com</a> with your friends and family — the earlier everyone finds out, the more they can do about it. And your score? It can absolutely improve.</div>'}</div>
-    </div>
-    <div style="font-size:13px;color:rgba(247,243,237,.7);line-height:1.6;text-align:center;margin-bottom:20px">Know someone who should find out their score? Send them the link — it takes 60 seconds and could matter for life.</div>` : `
-    ${khHero}`;
-
   window.__kaResult = { kneeAge: isTeen ? null : kneeAge, score: jhs };
-  const card=document.createElement('div');
-  card.className='res-card';
-  card.innerHTML=`
-    ${heroHTML}
-    <div class="status-line" style="color:${status.color}">${status.statusLine}</div>
-    <div style="font-size:15px;color:rgba(247,243,237,.85);font-weight:500;margin:4px 0 10px">${status.reaction}</div>
-    <div class="identity">${status.identity}</div>
-
-    <div id="primeUnlocked">
-    ${isTeen ? '' : buildPrimeBreakdown(R)}
-
-    <div id="scorecardSlot"></div>
-
-    <div id="shareHub" style="background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.25);border-radius:14px;padding:20px 16px;margin-bottom:20px;text-align:center">
-      <div style="font-family:var(--fd);font-size:clamp(18px,4.5vw,22px);font-weight:700;color:#C9A84C;margin-bottom:14px;line-height:1.3">Send your score to a friend — see who has younger knees</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:400px;margin:0 auto">
-        <button onclick="downloadScoreCardPNG()" style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 14px;background:#C9A84C;color:#1E4D3B;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--fd)">↓ Download my score card</button>
-        <button onclick="shareWhatsApp()" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 10px;background:rgba(255,255,255,.07);color:var(--cream);border:1px solid rgba(255,255,255,.12);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--fd)">WhatsApp</button>
-        <button id="copyLinkBtn" onclick="copyShareLink()" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 10px;background:rgba(255,255,255,.07);color:var(--cream);border:1px solid rgba(255,255,255,.12);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--fd)">Copy link</button>
-        <button onclick="shareFacebook()" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 10px;background:rgba(255,255,255,.07);color:var(--cream);border:1px solid rgba(255,255,255,.12);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--fd)">Facebook</button>
-        <button onclick="shareLinkedIn()" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 10px;background:rgba(255,255,255,.07);color:var(--cream);border:1px solid rgba(255,255,255,.12);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--fd)">LinkedIn</button>
-      </div>
-    </div>
-    </div><!-- /primeUnlocked -->
-
-
-    ${!isTeen?`<div class="compare-wrap">
-      <div class="compare-title">Compared to others who've taken this test</div>
-      ${[
-        {lbl:'Top 10%',rng:'Knee Age 5–12 yrs younger',fill:90,c:'#27a96c'},
-        {lbl:'Average',rng:'Knee Age ±3 years',fill:55,c:'#e09a3a'},
-        {lbl:'Bottom 25%',rng:'Knee Age 8+ yrs older',fill:25,c:'#e05555'},
-      ].map(r=>`<div class="compare-row">
-        <div class="compare-lbl">${r.lbl}</div>
-        <div class="compare-bar"><div class="compare-fill" style="width:${r.fill}%;background:${r.c}"></div></div>
-        <div class="compare-rng" style="color:${r.c};font-size:10px">${r.rng}</div>
-        ${Math.abs(diff)<=3&&r.lbl==='Average'||diff<=-3&&r.lbl==='Top 10%'||diff>3&&r.lbl==='Bottom 25%'?'<div class="compare-you">◀ You</div>':''}
-      </div>`).join('')}
-    </div>
-
-    <div class="improve-hook">
-      <div style="font-size:11px;color:var(--teal-l);font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Your potential</div>
-      <div style="font-family:var(--fd);font-size:clamp(20px,5vw,26px);font-weight:700;color:var(--cream);margin-bottom:6px;line-height:1.2">You could take <span style="color:var(--teal-l)">${potentialText}</span> off your Knee Age.</div>
-      <div class="improve-hook-sub">Most people never do this. But you can \u2014 and it starts with the three actions below.</div>
-    </div>`:''}
-
-    <div class="drivers-title">Your knee health drivers</div>
-    ${DRIVERS.map(d=>{
-      const v=domains[d.key];
-      return `<div class="driver-row">
-        <div class="driver-top">
-          <div class="driver-nw">
-            <div class="driver-dot" style="background:${d.c}"></div>
-            <span class="driver-name">${d.name}</span>
-          </div>
-          <div class="driver-sv"><span class="driver-score">${v}</span>${dtag(v)}</div>
-        </div>
-        <div class="driver-bar"><div class="driver-fill" style="width:${v}%;background:${dcol(v)}"></div></div>
-      </div>`;
-    }).join('')}
-
-    ${panels.filter(Boolean).map((p,i)=>`
-      <div class="info-panel" style="background:${p.bg};border:1px solid ${p.bdr};margin-top:${i===0?'18px':'8px'}">
-        <div class="ip-hdr"><span class="ip-title" style="color:${p.c}">${p.lbl}</span></div>
-        <p class="ip-body">${p.body}</p>
-        ${p.cta?`<span class="ip-cta" style="background:${p.bg};border:1px solid ${p.c}55;color:${p.c}">${p.cta}</span>`:''}
-      </div>`).join('')}
-
-    <div class="actions-title">3 actions that will move the needle</div>
-    ${actions.map(a=>{
-      const d=dInfo(a.d);
-      return `<div class="act" style="background:${d.bg};border-left:3px solid ${d.pbd}">
-        <div>
-          <div class="act-title">${a.title}</div>
-          <div class="act-sub">${a.sub}</div>
-        </div>
-      </div>`;
-    }).join('')}
-
-    <div class="surgeon-block">
-      <div class="surgeon-block-title">Why this result matters</div>
-      <div class="surgeon-block-body">
-        <strong>Designed by a Consultant Knee Surgeon who operates on knees, and over the last two years 8 in 10 of the patients he saw did not go on to surgery.</strong>
-        Most people never get this information until they're sitting in a surgeon’s office. Now you have it.
-      </div>
-    </div>
-
-    <div class="cta-wrap">
-      <!-- SURGICAL PHOTO -->
-      <div style="margin:20px 0;border-radius:16px;overflow:hidden;position:relative">
-        <picture><source srcset="/images/dr-arj-surgery.webp" type="image/webp"><img src="/images/dr-arj-surgery.jpg" alt="Dr Arj Imbuldeniya in surgery" style="width:100%;height:220px;object-fit:cover;object-position:center 20%;display:block" width="900" height="687" loading="lazy" decoding="async"/></picture>
-        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,45,30,.9) 0%,rgba(15,45,30,.2) 60%)"></div>
-        <div style="position:absolute;bottom:16px;left:16px;right:16px">
-          <div style="font-size:10px;color:var(--teal-l);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Surgery-last. Not surgery-never.</div>
-          <div style="font-family:var(--fd);font-size:15px;color:var(--cream);font-weight:700;line-height:1.3">"Most of the surgery I perform could have been prevented. This is why I built this."</div>
-          <div style="font-size:11px;color:rgba(247,243,237,.55);margin-top:4px">Dr Arj Imbuldeniya · Consultant Orthopaedic Surgeon</div>
-        </div>
-      </div>
-
-      <!-- BOOK FACE TO FACE -->
-      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;margin-bottom:12px">
-        <div style="font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Ready to go further?</div>
-        <div style="font-family:var(--fd);font-size:16px;font-weight:700;color:var(--cream);margin-bottom:6px">Book a face-to-face assessment</div>
-        <div style="font-size:13px;color:rgba(247,243,237,.6);line-height:1.6;margin-bottom:14px">A full OrthoLongevity™ 360 Assessment at Lanserhof Mayfair — surgeon-led, with clinical examination, biological readiness review, and a complete R.E.P.A.I.R.™ plan. Surgical care when needed at Cromwell Hospital.</div>
-        <a href="https://lhtac.com/team/dr-arj-imbuldeniya/" target="_blank"
-           style="display:flex;align-items:center;gap:12px;background:rgba(29,158,117,.12);border:1px solid rgba(29,158,117,.3);border-radius:12px;padding:12px 14px;text-decoration:none;margin-bottom:8px;transition:background .2s">
-          <picture><source srcset="/images/lanserhof-arts-club-logo.webp" type="image/webp"><img src="/images/lanserhof-arts-club-logo.png" alt="Lanserhof" style="height:36px;width:auto;object-fit:contain" width="400" height="400" loading="lazy" decoding="async"/></picture>
-          <div>
-            <div style="font-size:13px;font-weight:500;color:var(--cream)">Book at Lanserhof Mayfair</div>
-            <div style="font-size:11px;color:var(--muted)">lhtac.com · Dr Arj Imbuldeniya</div>
-          </div>
-          <div style="margin-left:auto;color:var(--teal-l)">→</div>
-        </a>
-        <a href="https://www.ortholongevity.co.uk/book-an-appointment/" target="_blank"
-           style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;text-decoration:none;transition:background .2s">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
-          <div>
-            <div style="font-size:13px;font-weight:500;color:var(--cream)">Book at ortholongevity.co.uk</div>
-            <div style="font-size:11px;color:var(--muted)">All clinical locations</div>
-          </div>
-          <div style="margin-left:auto;color:var(--teal-l)">→</div>
-        </a>
-      </div>
-
-      <!-- FOLLOW THE WORK -->
-      <div style="margin-bottom:8px">
-        <div style="font-size:11px;color:var(--muted);text-align:center;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px">Follow the work</div>
-        <a class="soc-link" href="https://substack.com/@drarj" target="_blank">
-          <div class="soc-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div><div><div class="soc-name">The Ortholongevity Journal</div><div class="soc-desc">Weekly insights from a consultant surgeon</div></div>
-          <div class="soc-arr">→</div>
-        </a>
-        <a class="soc-link" href="https://www.youtube.com/@ortholongevity" target="_blank">
-          <div class="soc-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l10 6-10 6z"/></svg></div><div><div class="soc-name">OrthoLongevity on YouTube</div><div class="soc-desc">Evidence-based joint health videos</div></div>
-          <div class="soc-arr">→</div>
-        </a>
-      </div>
-
-    </div>
-    <p class="disc">This tool provides general insight into lifestyle factors related to knee health. It does not diagnose or predict medical conditions. This test is designed for adults aged 18 and over. For medical advice, please consult a qualified healthcare professional. OrthoLongevity™ · kneeage.com</p>
-  `;
-  // ── Email gate ──────────────────────────────────────────────────────────
-  // The card is fully built but deliberately NOT inserted into the document.
-  // /api/complete has already fired at the top of showResult(), so somebody who
-  // abandons at the email step is still captured as an anonymous row. That
-  // ordering is load-bearing: capture first, gate second.
+  // /api/complete has already fired above, so every completion is captured as an
+  // anonymous row whether or not the person goes on to save it with an email.
   window.__kaPendingReport = {
-    card:    card,
     isTeen:  isTeen,
     jhs:     jhs,
-    kneeAge: isTeen ? null : kneeAge,
+    kneeAge: kneeAge,
     score:   isTeen ? jhs : Math.round(R.composite),
     age:     age,
     sex:     R.sex,
-    diff:    diff,
-    domains: domains
+    diff:    kneeAge-age,
+    domains: domains,
+    menoAgeMod: menoAgeMod
   };
 
-  if (isTeen) {
-    // Under-18s are never asked for an email. Gating a minor's result behind an
-    // email capture is not something to do casually under UK GDPR, and this
-    // path already collected no email before today.
-    revealReport();
-  } else if (window.__kaRetestReply) {
-    // Personal link. If the server knows the code, the email step is skipped and
-    // the comparison is shown. If not, this is an ordinary completion.
+  if (window.__kaRetestReply) {
+    // Personal link. If the server knows the code, the earlier check comes back
+    // re-marked with today's scoring and the page shows the two side by side.
+    // If not, this is an ordinary first result and the email step comes first.
     window.__kaRetestReply.then(function(rt){
       if(rt&&rt.known){ window.__kaPendingReport.retest=rt; revealReport(); }
       else showResultEmailGate();
@@ -1949,62 +1973,21 @@ function showResult(){
   }
 }
 
-// ── Retest comparison ────────────────────────────────────────────────────────
-// The previous figure comes from the server, which re-marks the earlier answers
-// with today's scoring. The Knee Age stored at the time is never shown.
-function kaLongDate(d){
-  var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear();
-}
-function buildRetestBlock(P){
-  var rt=P.retest, now=new Date();
-  var next=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()+84));
-  var line='font-size:15px;color:rgba(247,243,237,.85);line-height:1.6;margin-bottom:6px';
-  var h='<div style="font-family:var(--fd);font-size:clamp(20px,5vw,24px);font-weight:700;color:var(--cream);line-height:1.3;margin-bottom:10px">Your Knee Age today is '+P.kneeAge+'.</div>';
-  var pv=rt.previous;
-  if(pv&&typeof pv.knee_age==='number'&&/^\d{4}-\d{2}-\d{2}$/.test(pv.date||'')){
-    var ch=P.kneeAge-pv.knee_age, n=Math.abs(ch);
-    var outcome=ch===0?'That is the same as last time.':'That is '+n+' year'+(n===1?'':'s')+(ch<0?' younger.':' older.');
-    h+='<div style="'+line+'">Last time, on '+kaLongDate(new Date(pv.date+'T00:00:00Z'))+', it was '+pv.knee_age+'. '+outcome+'</div>';
-    if(pv.before_change) h+='<div style="font-size:13px;color:var(--muted);line-height:1.55;margin:8px 0">We changed how the score is worked out in July 2026. Your earlier result has been worked out again the same way, so the two can be compared fairly.</div>';
-  }
-  h+='<div style="'+line+';margin-bottom:0">Your next check is due on '+kaLongDate(next)+'.</div>';
-  var el=document.createElement('div');
-  el.id='retestBlock';
-  el.style.cssText='background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.35);border-radius:16px;padding:20px 20px 18px;margin:16px 0 18px;text-align:left';
-  el.innerHTML=h;
-  return el;
-}
-
 // ── Reveal ───────────────────────────────────────────────────────────────────
-// Paints the held report. Identical markup and post-render steps to before —
-// only the moment at which it happens has changed.
+// Paints the results page. The earlier figure on a second check comes from the
+// server, which re-marks the earlier answers with today's scoring. The Knee Age
+// stored at the time is never shown.
 function revealReport(){
   var P = window.__kaPendingReport; if(!P) return;
   var app = document.getElementById('app');
-  app.innerHTML = '';
-  if(P.retest&&!P.isTeen){ try{ app.appendChild(buildRetestBlock(P)); }catch(e){} }
-  app.appendChild(P.card);
-
-  var scSlot = document.getElementById('scorecardSlot');
-  if(scSlot){
-    var tierKey = getAdultTierKey(P.diff);
-    if(P.isTeen) insertScoreCard(scSlot, true, P.jhs, null, null, P.domains);
-    else         insertScoreCard(scSlot, false, P.kneeAge, P.age, tierKey, P.domains);
-  }
-
-  setTimeout(function(){
-    P.card.querySelectorAll('.driver-fill').forEach(function(el){
-      var w = el.style.width; el.style.width = '0%';
-      requestAnimationFrame(function(){ el.style.width = w; });
-    });
-  }, 120);
-
+  try { document.body.classList.add('kr-on'); } catch(e){}
+  app.innerHTML = krBuild(P);
+  if(window.kaTrack) kaTrack('result_shown',{});
   try { window.scrollTo(0, 0); } catch(e){}
-
-  // The five tailoring questions now run AFTER the report, and are optional.
+  // The five optional questions sit after the result.
   if(!P.isTeen) renderOptionalSurvey();
 }
+
 
 // ── Results email gate — one field, one button, nothing else ─────────────────
 function showResultEmailGate(){
@@ -2036,6 +2019,7 @@ function showResultEmailGate(){
   setTimeout(function(){ var i=document.getElementById('resultEmail'); if(i) i.focus(); },150);
 }
 
+// ── Email: the step before the result, or the card on the results page ──────
 let resultEmailSubmitted = false;
 function submitResultEmail(){
   var inp = document.getElementById('resultEmail'); if(!inp) return;
@@ -2047,6 +2031,7 @@ function submitResultEmail(){
   }
   if(resultEmailSubmitted) return;
   resultEmailSubmitted = true;
+  var onPage = document.body.classList.contains('kr-on');   // card on the results page
   var btn=document.getElementById('resultEmailBtn');
   if(btn){ btn.disabled=true; btn.textContent='Sending…'; }
 
@@ -2054,25 +2039,56 @@ function submitResultEmail(){
   // Two optional boxes, both unticked unless the person ticks them.
   var ib=document.getElementById('interestBook'), ih=document.getElementById('interestHelp');
   var interests={ book: !!(ib&&ib.checked), help: !!(ih&&ih.checked) };
+  window.__kaInterests = interests;
   userEmail = val;
-  if(window.kaTrack) kaTrack('email_captured',{ point:'result-gate' });
+  if(window.kaTrack) kaTrack('email_captured',{ point: onPage ? 'result-card' : 'result-gate' });
 
-  // Kit: subscriber + custom fields + tags. unlocked=true, the report follows.
-  try { sendToKit(val, P.kneeAge, P.score, P.age, P.sex, true); } catch(e){}
-  // Backfill the email onto the anonymous quiz row written before this gate.
+  // Kit: subscriber + custom fields + tags. unlocked=true, the result email follows.
+  try { sendToKit(val, P.isTeen ? null : P.kneeAge, P.score, P.age, P.sex, true); } catch(e){}
+  // Backfill the email onto the anonymous quiz row written when the quiz finished.
+  var done=function(){
+    if(!onPage) return;
+    inp.style.borderColor=''; inp.disabled=true;
+    if(btn) btn.textContent='Saved';
+  };
   try {
     fetch('/api/unlock',{
       method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({ result_id: window.__kaResultId||'', email: val, check: window.__kaCheck||null, interests: interests })
-    }).catch(function(){});
-  } catch(e){}
+    }).then(done,done);
+  } catch(e){ done(); }
   try {
-    var done=JSON.parse(localStorage.getItem('kneeage_completed_emails')||'[]');
-    if(done.indexOf(val.toLowerCase())<0){ done.push(val.toLowerCase()); localStorage.setItem('kneeage_completed_emails',JSON.stringify(done)); }
+    var seen=JSON.parse(localStorage.getItem('kneeage_completed_emails')||'[]');
+    if(seen.indexOf(val.toLowerCase())<0){ seen.push(val.toLowerCase()); localStorage.setItem('kneeage_completed_emails',JSON.stringify(seen)); }
   } catch(e){}
 
-  if(window.kaTrack) kaTrack('report_unlocked',{});
-  revealReport();   // same page, no redirect, no reload, no new tab
+  window.__kaEmailSaved = true;
+  if(onPage){
+    // From here the two boxes save themselves when ticked or unticked.
+    if(ib) ib.onchange=saveInterests; if(ih) ih.onchange=saveInterests;
+  } else {
+    if(window.kaTrack) kaTrack('report_unlocked',{});
+    revealReport();   // same page, no redirect, no reload, no new tab
+  }
+}
+
+// The two optional boxes on the results page, after the email has been saved.
+// Sends both boxes as they stand, to the same place as the email step.
+let interestTimer = null;
+function saveInterests(){
+  if(!userEmail) return;
+  var ib=document.getElementById('interestBook'), ih=document.getElementById('interestHelp');
+  var interests={ book: !!(ib&&ib.checked), help: !!(ih&&ih.checked) };
+  window.__kaInterests = interests;
+  clearTimeout(interestTimer);
+  interestTimer = setTimeout(function(){
+    try {
+      fetch('/api/unlock',{
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ result_id: window.__kaResultId||'', email: userEmail, check: window.__kaCheck||null, interests: interests })
+      }).catch(function(){});
+    } catch(e){}
+  }, 1500);
 }
 
 function kaShare(m){ if(window.kaTrack) kaTrack('share_click',{ method:m }); }
@@ -2402,19 +2418,19 @@ const GATE_STEPS=[
 ];
 let gateIdx=0, surveySent=false;
 
-// Mounts the optional block at the foot of the revealed report.
+// Mounts the optional block after the result, above the small print.
 function renderOptionalSurvey(){
-  var card=(window.__kaPendingReport||{}).card; if(!card) return;
+  var slot=document.getElementById('krSurveySlot'); if(!slot) return;
   if(document.getElementById('surveyWrap')) return;
-  var wrap=document.createElement('div');
+  var wrap=document.createElement('section');
   wrap.id='surveyWrap';
-  wrap.style.cssText='background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 18px;margin:20px 0';
+  wrap.className='kr-card';
   wrap.innerHTML=
-     '<div style="font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Optional</div>'
-    +'<div style="font-family:var(--fd);font-size:17px;font-weight:700;color:var(--cream);margin-bottom:4px">Help me build this properly</div>'
-    +'<div style="font-size:13px;color:rgba(247,243,237,.6);line-height:1.6;margin-bottom:14px">Five quick taps. Your report is already yours either way &mdash; skip any of these.</div>'
-    +'<div id="gateBody"></div>';
-  card.appendChild(wrap);
+     '<p class="kr-eyebrow">Optional</p>'
+    +'<h2 class="kr-h2">Help me build this properly</h2>'
+    +'<p class="kr-body">Five quick taps. Your report is already yours either way &mdash; skip any of these.</p>'
+    +'<div id="gateBody" class="kr-sv"></div>';
+  slot.appendChild(wrap);
   renderGateStep(0);
 }
 
@@ -2425,15 +2441,15 @@ function renderGateStep(i){
   if(i>=GATE_STEPS.length){ finishSurvey(true); return; }
   const st=GATE_STEPS[i];
   body.innerHTML=
-    '<div style="font-size:11px;color:var(--muted);margin-bottom:8px">'+(i+1)+' of '+GATE_STEPS.length+'</div>'
-    +'<div style="font-size:13px;font-weight:500;color:rgba(247,243,237,.85);margin-bottom:10px;line-height:1.5">'+st.q+'</div>'
-    +'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">'
-    +st.opts.map(o=>'<button class="supp-pill" style="font-size:12px;padding:8px 14px" onclick="gateSel(this)">'+o+'</button>').join('')
+    '<p class="kr-small">'+(i+1)+' of '+GATE_STEPS.length+'</p>'
+    +'<p class="kr-body">'+st.q+'</p>'
+    +'<div class="kr-svopts">'
+    +st.opts.map(o=>'<button type="button" class="supp-pill kr-svpill" onclick="gateSel(this)">'+o+'</button>').join('')
     +'</div>'
-    +'<div style="display:flex;gap:14px;align-items:center">'
-    +(i>0?'<span style="font-size:11px;color:var(--muted);cursor:pointer;text-decoration:underline" onclick="renderGateStep('+(i-1)+')">&larr; Back</span>':'')
-    +'<span style="font-size:11px;color:var(--muted);cursor:pointer;text-decoration:underline" onclick="renderGateStep('+(i+1)+')">Skip this</span>'
-    +'<span style="font-size:11px;color:var(--muted);cursor:pointer;text-decoration:underline" onclick="finishSurvey(false)">No thanks</span>'
+    +'<div class="kr-svnav">'
+    +(i>0?'<button type="button" class="kr-svlink" onclick="renderGateStep('+(i-1)+')">&larr; Back</button>':'')
+    +'<button type="button" class="kr-svlink" onclick="renderGateStep('+(i+1)+')">Skip this</button>'
+    +'<button type="button" class="kr-svlink" onclick="finishSurvey(false)">No thanks</button>'
     +'</div>';
   const prev=gateData[st.field];
   if(prev){body.querySelectorAll('.supp-pill').forEach(b=>{if(b.textContent.trim()===prev)b.classList.add('sel');});}
@@ -2473,8 +2489,8 @@ function finishSurvey(completed){
   }
   if(body){
     body.innerHTML = answered>0
-      ? '<div style="font-size:13px;color:var(--cream);line-height:1.6">&#10003; Thank you &mdash; that genuinely helps.</div>'
-      : '<div style="font-size:13px;color:var(--muted);line-height:1.6">No problem.</div>';
+      ? '<p class="kr-body">&#10003; Thank you &mdash; that genuinely helps.</p>'
+      : '<p class="kr-small">No problem.</p>';
   }
   if(window.kaTrack) kaTrack('supp_finished',{ answered:answered, completed:!!completed });
 }

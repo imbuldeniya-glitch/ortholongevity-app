@@ -48,13 +48,16 @@ function previousFor(row) {
   if (!r || !Number.isInteger(r.kneeAge) || r.isTeen || (r.unknown && r.unknown.length)) return null;
   const when = Date.parse(row.completed_at);
   if (!Number.isFinite(when)) return null;
-  return { knee_age: r.kneeAge, date: new Date(when).toISOString().slice(0, 10), before_change: when < RECALIBRATION_LIVE };
+  // areas: the five area scores of the earlier check under today's scoring, so the
+  // results page can show last check against this check, area by area.
+  return { knee_age: r.kneeAge, date: new Date(when).toISOString().slice(0, 10), before_change: when < RECALIBRATION_LIVE,
+    areas: { age: r.age, meno: r.menoAgeMod, domains: r.domains } };
 }
 
 // Returns null when the code is not valid or not known (the caller then treats
 // the completion as an ordinary one). Otherwise:
 //   { person_code, check_number, since_last, is_test, previous }
-// previous is { knee_age, date, before_change } or null.
+// previous is { knee_age, date, before_change, areas } or null.
 export async function saveRetest(env, resultId, personCode, check, sinceLastRaw) {
   if (!validPersonCode(personCode)) return null;
   const SUPABASE_URL = env.SUPABASE_URL, KEY = env.SUPABASE_SERVICE_KEY;
