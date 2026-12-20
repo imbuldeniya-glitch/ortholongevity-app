@@ -77,7 +77,7 @@ export function scoringVersion() {
 // stored: { age, sex, answers: { metabolic: 'healthy', pain: 2, ... }, pain_recovered }
 // Answers are the option names as saved; the scores are looked up here, so an
 // earlier result is never trusted for its old numbers.
-// Returns { kneeAge, isTeen, unknown } where unknown lists any saved option
+// Returns { kneeAge, isTeen, unknown, age, domains, menoAgeMod } where unknown lists any saved option
 // names this scoring no longer recognises (those fall back as the page would
 // for an unanswered question).
 export function remark(stored) {
@@ -96,7 +96,7 @@ export function remark(stored) {
   if (pain === undefined || pain === null || pain === '') pain = s.pain_recovered;
   if (pain !== undefined && pain !== null && pain !== '' && Number.isFinite(Number(pain))) a.pain = Number(pain);
   const r = calc(a);
-  return { kneeAge: r.kneeAge, isTeen: r.isTeen, unknown };
+  return { kneeAge: r.kneeAge, isTeen: r.isTeen, unknown, age: r.age, domains: r.domains, menoAgeMod: r.menoAgeMod };
 }
 
 export const _forChecks = { calc, OPTION_SCORES };
