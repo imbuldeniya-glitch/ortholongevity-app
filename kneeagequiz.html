@@ -180,6 +180,8 @@ body.kr-on{background:#0f2a22}
 .kr-save{height:50px;border:0;border-radius:12px;background:#c9a84c;color:#0f2a22;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
 .kr-save:disabled{opacity:.75;cursor:default}
 .kr-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:24px;color:#eef3ee}
+.kr-tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.kr-tlist a{display:flex;align-items:center;min-height:44px;font-size:16px;line-height:22px;font-weight:600}
 .kr-book{display:flex;align-items:center;justify-content:center;height:50px;border-radius:12px;border:1.5px solid #5dcaa5;font-size:16px;font-weight:700;text-decoration:none}
 .kr-foot{display:flex;flex-direction:column;gap:10px}
 
@@ -906,6 +908,21 @@ function krChanged(disp,prevDisp){
   PRIME_ORDER.forEach(function(k){ var d=Math.abs(Math.round((disp[k]-prevDisp[k])*10)/10); if(d>bd){ bd=d; best=k; } });
   return best;
 }
+// Treatments explained: the same card, words and six links for every person on
+// every result. It never reads the answers. Plain links, nothing wrapped.
+var KR_TREATMENTS=[
+  ['PRP knee injections','https://www.ortholongevity.co.uk/knee/prp-knee-injections/'],
+  ['Arthrosamid knee injection','https://www.ortholongevity.co.uk/knee/arthrosamid-knee-injection/'],
+  ['Hyaluronic acid knee injection','https://www.ortholongevity.co.uk/knee/hyaluronic-acid-knee-injection/'],
+  ['Knee injections compared','https://www.ortholongevity.co.uk/knee/knee-injections/'],
+  ['Knee replacement cost','https://www.ortholongevity.co.uk/knee/knee-replacement-cost/'],
+  ['Meniscus tear treatment','https://www.ortholongevity.co.uk/knee/meniscus-tear-treatment/']
+];
+function krTreatments(){
+  return krCard('<h2 class="kr-h2">Treatments explained</h2>'
+    +'<p class="kr-small">General information from Dr Arj\'s practice website. The same for everyone.</p>'
+    +'<ul class="kr-tlist">'+KR_TREATMENTS.map(function(t){ return '<li><a href="'+t[1]+'" target="_blank" rel="noopener">'+t[0]+'</a></li>'; }).join('')+'</ul>');
+}
 function krCard(inner,extra){ return '<section class="kr-card'+(extra?' '+extra:'')+'">'+inner+'</section>'; }
 
 function krRow(k,y,prevY,half){
@@ -1041,8 +1058,8 @@ function krBuild(P){
     +'<p class="kr-small">Scoring version '+krScoringVersion()+'. Page dated '+today+'.</p></footer>';
 
   var body=pv
-    ? hero+summary+breakdown+timeCard+explore+keep+safety
-    : hero+summary+keep+breakdown+nextCard+explore+safety;
+    ? hero+summary+breakdown+timeCard+explore+krTreatments()+keep+safety
+    : hero+summary+keep+breakdown+nextCard+explore+krTreatments()+safety;
   return '<div class="kr">'+header+body+footer+'</div>';
 }
 
