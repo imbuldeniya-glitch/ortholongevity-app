@@ -885,6 +885,7 @@ function krDate(d,short){ var m=KR_MONTHS[d.getMonth()]; return d.getDate()+' '+
 function krLower(k){ var n=KR_AREA[k].name; return n.charAt(0).toLowerCase()+n.slice(1); }
 function krNum(y){ if(!y) return '0'; return (y>0?'+':'−')+String(Math.round(Math.abs(y)*10)/10); }
 function krCol(y){ return y>0?KR_AMBER:(y<0?KR_GREEN:KR_GREY); }
+function krVerb(k,v){ return k==='bio'?v:v+'s'; }
 function krYears(n){ return n+' year'+(n===1?'':'s'); }
 function krScoringVersion(){
   return 'N'+NEUTRAL+'-K'+K+'-P'+Math.round(PRIME_W.strength*100)+'-R'+Math.round(PRIME_W.genetic*100)
@@ -1003,9 +1004,9 @@ function krBuild(P){
     var chLine=changed?'Your answers about '+krLower(changed)+' changed the most.':'';
     line=(ch>0?'Scores can move as your habits and circumstances change. ':'')+chLine;
   } else if(useLow){
-    line=KR_AREA[low].name+' lowers your score the most.';
+    line=KR_AREA[low].name+' '+krVerb(low,'lower')+' your score the most.';
   } else if(high){
-    line=(gap>0?'Some of what raises it can be changed. ':'')+KR_AREA[high].name+' raises your score the most.';
+    line=(gap>0?'Some of what raises it can be changed. ':'')+KR_AREA[high].name+' '+krVerb(high,'raise')+' your score the most.';
   }
   var summary=line.trim()?'<section><p class="kr-body kr-c">'+line.trim()+'</p></section>':'';
 
@@ -1035,9 +1036,9 @@ function krBuild(P){
   // Explore this area: general reading only, never a projected change
   var ex=null, stillUp=krMost(disp,1,PRIME_MODIFIABLE);
   if(pv&&ch>0&&changed) ex={eb:'Explore this area',k:changed,t:'Your answers about '+krLower(changed)+' changed the most since your last check.'};
-  else if(pv&&ch<0&&stillUp) ex={eb:'Explore this area',k:stillUp,t:'Of the areas you can change, '+krLower(stillUp)+' still raises your score the most.'};
-  else if(useLow) ex={eb:'Keep it going',k:low,t:KR_AREA[low].name+' lowers your score more than any other area.'};
-  else if(high) ex={eb:'Explore this area',k:high,t:KR_AREA[high].name+' raises your score more than any other area.'};
+  else if(pv&&ch<0&&stillUp) ex={eb:'Explore this area',k:stillUp,t:'Of the areas you can change, '+krLower(stillUp)+' still '+krVerb(stillUp,'raise')+' your score the most.'};
+  else if(useLow) ex={eb:'Keep it going',k:low,t:KR_AREA[low].name+' '+krVerb(low,'lower')+' your score more than any other area.'};
+  else if(high) ex={eb:'Explore this area',k:high,t:KR_AREA[high].name+' '+krVerb(high,'raise')+' your score more than any other area.'};
   var explore=ex?krCard('<p class="kr-eyebrow">'+ex.eb+'</p><h2 class="kr-h2">'+KR_AREA[ex.k].name+'</h2>'
     +'<p class="kr-body">'+ex.t+(ex.k==='strength'?' Learn how strength training supports your knees as you age.':'')+'</p>'
     +'<a class="kr-link" href="'+KR_READ.href+'" target="_blank" rel="noopener">'+KR_READ.label+'</a>','kr-edge'):'';
